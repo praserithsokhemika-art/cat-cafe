@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>เหมียวเหมียว คาเฟ่ - Meow Meow Cat Cafe</title>
-
-  <!-- โหลด Tailwind CSS สำหรับจัดวางและออกแบบหน้าเว็บ -->
+  
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- โหลด Google Fonts: Kanit สำหรับภาษาไทยที่อ่านง่ายและอบอุ่น -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- โหลด Tone.js สำหรับสร้างเสียงเอฟเฟกต์น่ารักๆ -->
+  
+  <!-- Google Fonts: Kanit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tone.js สำหรับเสียงเอฟเฟกต์ -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
   <script>
@@ -46,7 +46,7 @@
           }
         }
       }
-    };
+    }
   </script>
 
   <style>
@@ -56,19 +56,10 @@
       scroll-behavior: smooth;
     }
 
-    /* แอนิเมชันหัวใจและขนมลอยขึ้นเวลาเล่นกับน้องแมว */
     @keyframes floatUp {
-      0% {
-        opacity: 1;
-        transform: translateY(0) scale(0.8) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-40px) scale(1.2) rotate(10deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(-90px) scale(1) rotate(-10deg);
-      }
+      0% { opacity: 1; transform: translateY(0) scale(0.8) rotate(0deg); }
+      50% { transform: translateY(-40px) scale(1.2) rotate(10deg); }
+      100% { opacity: 0; transform: translateY(-90px) scale(1) rotate(-10deg); }
     }
 
     .floating-heart {
@@ -78,132 +69,137 @@
       z-index: 60;
     }
 
-    /* แอนิเมชันเปิดหน้าต่างและโมดอล */
     @keyframes popIn {
-      0% {
-        transform: scale(0.95);
-        opacity: 0;
-      }
-      100% {
-        transform: scale(1);
-        opacity: 1;
-      }
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .animate-pop {
-      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* ปรับแต่ง Scrollbar ให้เข้ากับธีมคาเฟ่โทนอุ่น */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FDF8F0;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D5BDAF;
-      border-radius: 10px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #B08968;
-    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FDF8F0; }
+    ::-webkit-scrollbar-thumb { background: #D5BDAF; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B08968; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-pastelPink-200 selection:text-latte-800">
 
   <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
-  <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-300 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-
-      <!-- โลโก้และชื่อร้าน -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-latte-500 to-latte-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-            <path d="M12 10c-2.5 0-4.5 2-4.5 4.5 0 1.8 1.2 3.5 3 3.5.7 0 1.1-.3 1.5-.3s.8.3 1.5.3c1.8 0 3-1.7 3-3.5 0-2.5-2-4.5-4.5-4.5zm-5.5-1.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm11 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-8-2.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm5 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" />
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      
+      <!-- โลโก้ร้าน -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-latte-500 to-latte-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12 10c-2.5 0-4.5 2-4.5 4.5 0 1.8 1.2 3.5 3 3.5.7 0 1.1-.3 1.5-.3s.8.3 1.5.3c1.8 0 3-1.7 3-3.5 0-2.5-2-4.5-4.5-4.5zm-5.5-1.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm11 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-8-2.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm5 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
           </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-bold text-latte-800 leading-tight">เหมียวเหมียว คาเฟ่</h1>
-          <p class="text-xs text-latte-500 font-medium">Meow Meow Cat Cafe</p>
+          <h1 class="text-base sm:text-lg font-bold text-latte-800 leading-tight">เหมียวเหมียว คาเฟ่</h1>
+          <p class="text-[11px] text-latte-500 font-medium">Meow Meow Cat Cafe</p>
         </div>
       </a>
 
-      <!-- แถบสลับหมวดหมู่ -->
-      <nav class="flex items-center bg-cream-200 p-1 rounded-2xl border border-cream-300 order-3 sm:order-2 w-full sm:w-auto justify-center">
-        <button type="button" onclick="switchTab('all')" id="tab-all" class="tab-btn active px-3.5 py-1.5 rounded-xl text-sm font-medium transition-all bg-white text-latte-800 shadow-sm">
+      <!-- แถบสลับโหมด -->
+      <nav class="flex items-center bg-cream-200 p-1 rounded-2xl border border-cream-300 order-3 lg:order-2 w-full lg:w-auto justify-center">
+        <button type="button" onclick="switchTab('all')" id="tab-all" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-latte-800 shadow-sm">
           ทั้งหมด
         </button>
-        <button type="button" onclick="switchTab('cats')" id="tab-cats" class="tab-btn px-3.5 py-1.5 rounded-xl text-sm font-medium text-latte-600 hover:text-latte-800 transition-all">
-          🐾 น้องแมวประจำร้าน
+        <button type="button" onclick="switchTab('cats')" id="tab-cats" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-latte-600 hover:text-latte-800 transition-all">
+          🐾 น้องแมว & จองคิว
         </button>
-        <button type="button" onclick="switchTab('drinks')" id="tab-drinks" class="tab-btn px-3.5 py-1.5 rounded-xl text-sm font-medium text-latte-600 hover:text-latte-800 transition-all">
-          🧋 เมนูเครื่องดื่ม
+        <button type="button" onclick="switchTab('drinks')" id="tab-drinks" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-latte-600 hover:text-latte-800 transition-all">
+          🧋 เครื่องดื่ม
         </button>
       </nav>
 
-      <!-- ปุ่มเปิดตะกร้าสินค้า -->
-      <button type="button" onclick="toggleCart(true)" class="order-2 sm:order-3 relative flex items-center gap-2 bg-latte-700 hover:bg-latte-800 text-white px-4 py-2.5 rounded-2xl font-medium text-sm shadow-md hover:shadow-lg transition-all active:scale-95">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-        </svg>
-        <span class="hidden sm:inline">ตะกร้าของฉัน</span>
-        <span id="cart-badge" class="bg-pastelPink-400 text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center shadow-sm">
-          0
-        </span>
-      </button>
+      <!-- ปุ่มใช้งาน: ลงชื่อเข้าใช้ / เข้าสู่ระบบ + หลังบ้าน + ตะกร้า -->
+      <div class="flex items-center gap-2 order-2 lg:order-3">
+        <!-- สถานะผู้ใช้ / ปุ่มลงชื่อเข้าใช้และเข้าสู่ระบบ -->
+        <div id="auth-area" class="flex items-center gap-1.5">
+          <button type="button" onclick="openAuthModal('register')" class="px-3 py-2 rounded-xl bg-pastelPink-100 hover:bg-pastelPink-200 text-pastelPink-500 border border-pastelPink-200 font-semibold text-xs transition-all">
+            ลงชื่อเข้าใช้
+          </button>
+          <button type="button" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-semibold text-xs transition-all">
+            เข้าสู่ระบบ
+          </button>
+        </div>
+
+        <!-- ปุ่มเปิดระบบหลังบ้าน -->
+        <button type="button" onclick="openBackofficeModal()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-latte-800 border border-amber-300 font-semibold text-xs transition-all flex items-center gap-1">
+          <span>📋</span>
+          <span>หลังบ้าน</span>
+        </button>
+
+        <!-- ปุ่มเปิดตะกร้าสินค้า -->
+        <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-1.5 bg-latte-700 hover:bg-latte-800 text-white px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm shadow-md transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">ตะกร้า</span>
+          <span id="cart-badge" class="bg-pastelPink-400 text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">
+            0
+          </span>
+        </button>
+      </div>
 
     </div>
   </header>
 
   <!-- ==================== HERO BANNER ==================== -->
   <section class="relative overflow-hidden bg-gradient-to-b from-cream-200/70 to-cream-100 border-b border-cream-300/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
-      <div class="text-center md:text-left max-w-xl space-y-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="text-center md:text-left max-w-xl space-y-3.5">
         <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelPink-100 text-pastelPink-500 text-xs font-semibold border border-pastelPink-200">
           ✨ ยินดีต้อนรับสู่โลกของคนรักแมวและกาแฟหอมกรุ่น
         </span>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-latte-800 leading-tight">
-          จิบเครื่องดื่มแก้วโปรด <br />
+          จิบเครื่องดื่มแก้วโปรด <br>
           <span class="text-latte-600">ฮีลใจไปกับน้องเหมียว</span>
         </h2>
         <p class="text-latte-600 text-sm sm:text-base leading-relaxed">
-          แวะมาทำความรู้จักกับพนักงานต้อนรับขนปุยทั้ง 6 ตัว กดดูนิสัยส่วนตัว ลูบหัวให้อาหารทิพย์ พร้อมเลือกสั่งเครื่องดื่มสูตรพิเศษที่ปรับระดับความหวานได้ตามใจคุณ
+          ทำความรู้จักพนักงานต้อนรับขนปุยทั้ง 6 ตัว จองเวลาเล่นกับน้องแมวตัวที่ชอบ สั่งเครื่องดื่มสูตรพิเศษ และตรวจสอบรายการจอง/รายการซื้อได้ที่เมนู <strong>หลังบ้าน</strong>
         </p>
-        <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
-          <a href="#cats-section" onclick="switchTab('all')" class="px-6 py-3 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-medium text-sm shadow-md transition-all">
+        <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+          <a href="#cats-section" onclick="switchTab('all')" class="px-5 py-2.5 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-medium text-sm shadow-md transition-all">
             เล่นกับน้องแมว 🐾
           </a>
-          <a href="#drinks-section" onclick="switchTab('all')" class="px-6 py-3 rounded-2xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-medium text-sm shadow-sm transition-all">
+          <button type="button" onclick="openBookingModal()" class="px-5 py-2.5 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-medium text-sm shadow-md transition-all">
+            จองคิวน้องแมว 📅
+          </button>
+          <a href="#drinks-section" onclick="switchTab('all')" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-medium text-sm shadow-sm transition-all">
             ดูเมนูเครื่องดื่ม ☕
           </a>
         </div>
       </div>
 
       <!-- ภาพประกอบ Hero SVG -->
-      <div class="w-56 h-56 sm:w-64 sm:h-64 bg-cream-50 rounded-full border-4 border-cream-300 shadow-inner flex items-center justify-center relative shrink-0">
-        <svg viewBox="0 0 200 200" class="w-48 h-48">
-          <polygon points="45,85 55,30 90,65" fill="#D4A373" />
-          <polygon points="53,78 58,42 82,65" fill="#FFCCD5" />
-          <polygon points="155,85 145,30 110,65" fill="#D4A373" />
-          <polygon points="147,78 142,42 118,65" fill="#FFCCD5" />
-          <ellipse cx="100" cy="105" rx="62" ry="52" fill="#E6CCB2" />
-          <path d="M90,58 L90,72 M100,55 L100,74 M110,58 L110,72" stroke="#B08968" stroke-width="4" stroke-linecap="round" />
-          <circle cx="76" cy="100" r="8" fill="#4A3525" />
-          <circle cx="73" cy="97" r="2.5" fill="#FFFFFF" />
-          <circle cx="124" cy="100" r="8" fill="#4A3525" />
-          <circle cx="121" cy="97" r="2.5" fill="#FFFFFF" />
-          <ellipse cx="62" cy="112" rx="8" ry="5" fill="#FFCCD5" opacity="0.8" />
-          <ellipse cx="138" cy="112" rx="8" ry="5" fill="#FFCCD5" opacity="0.8" />
-          <polygon points="95,110 105,110 100,116" fill="#FF758F" />
-          <path d="M100,116 Q92,124 86,118 M100,116 Q108,124 114,118" fill="none" stroke="#5C3D28" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="35" y1="102" x2="55" y2="105" stroke="#9C6644" stroke-width="2" stroke-linecap="round" />
-          <line x1="35" y1="112" x2="55" y2="112" stroke="#9C6644" stroke-width="2" stroke-linecap="round" />
-          <line x1="165" y1="102" x2="145" y2="105" stroke="#9C6644" stroke-width="2" stroke-linecap="round" />
-          <line x1="165" y1="112" x2="145" y2="112" stroke="#9C6644" stroke-width="2" stroke-linecap="round" />
-          <rect x="75" y="135" width="50" height="45" rx="8" fill="#FFFFFF" stroke="#B08968" stroke-width="3" />
-          <path d="M125,145 C138,145 138,168 125,168" fill="none" stroke="#B08968" stroke-width="4" stroke-linecap="round" />
-          <circle cx="100" cy="157" r="8" fill="#FFCCD5" />
+      <div class="w-52 h-52 sm:w-60 sm:h-60 bg-cream-50 rounded-full border-4 border-cream-300 shadow-inner flex items-center justify-center relative shrink-0">
+        <svg viewBox="0 0 200 200" class="w-44 h-44">
+          <polygon points="45,85 55,30 90,65" fill="#D4A373"/>
+          <polygon points="53,78 58,42 82,65" fill="#FFCCD5"/>
+          <polygon points="155,85 145,30 110,65" fill="#D4A373"/>
+          <polygon points="147,78 142,42 118,65" fill="#FFCCD5"/>
+          <ellipse cx="100" cy="105" rx="62" ry="52" fill="#E6CCB2"/>
+          <path d="M90,58 L90,72 M100,55 L100,74 M110,58 L110,72" stroke="#B08968" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="76" cy="100" r="8" fill="#4A3525"/>
+          <circle cx="73" cy="97" r="2.5" fill="#FFFFFF"/>
+          <circle cx="124" cy="100" r="8" fill="#4A3525"/>
+          <circle cx="121" cy="97" r="2.5" fill="#FFFFFF"/>
+          <ellipse cx="62" cy="112" rx="8" ry="5" fill="#FFCCD5" opacity="0.8"/>
+          <ellipse cx="138" cy="112" rx="8" ry="5" fill="#FFCCD5" opacity="0.8"/>
+          <polygon points="95,110 105,110 100,116" fill="#FF758F"/>
+          <path d="M100,116 Q92,124 86,118 M100,116 Q108,124 114,118" fill="none" stroke="#5C3D28" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="35" y1="102" x2="55" y2="105" stroke="#9C6644" stroke-width="2" stroke-linecap="round"/>
+          <line x1="35" y1="112" x2="55" y2="112" stroke="#9C6644" stroke-width="2" stroke-linecap="round"/>
+          <line x1="165" y1="102" x2="145" y2="105" stroke="#9C6644" stroke-width="2" stroke-linecap="round"/>
+          <line x1="165" y1="112" x2="145" y2="112" stroke="#9C6644" stroke-width="2" stroke-linecap="round"/>
+          <rect x="75" y="135" width="50" height="45" rx="8" fill="#FFFFFF" stroke="#B08968" stroke-width="3"/>
+          <path d="M125,145 C138,145 138,168 125,168" fill="none" stroke="#B08968" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="100" cy="157" r="8" fill="#FFCCD5"/>
         </svg>
         <div class="absolute -bottom-2 bg-white px-4 py-1 rounded-full border border-cream-300 shadow-sm text-xs font-semibold text-latte-700">
           เปิดบริการทุกวัน 10:00 - 20:00 น.
@@ -215,19 +211,17 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-16">
 
-    <!-- โซนน้องแมวประจำร้าน -->
+    <!-- ==================== 2. โซนน้องแมวประจำร้าน ==================== -->
     <section id="cats-section" class="scroll-mt-24 transition-all">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-pastelPink-500">Our Furry Staff</span>
           <h3 class="text-2xl sm:text-3xl font-bold text-latte-800">🐾 น้องแมวประจำร้าน (6 ตัว)</h3>
         </div>
-        <p class="text-sm text-latte-600">กดปุ่ม <span class="font-semibold text-latte-800">"ดูข้อมูลน้องแมว"</span> เพื่อทำความรู้จักและลูบหัวน้องได้เลย!</p>
+        <p class="text-sm text-latte-600">กด <span class="font-semibold text-latte-800">"ดูข้อมูลน้องแมว"</span> เพื่อลูบหัว หรือกด <span class="font-semibold text-pastelPink-500">"จองตัวนี้"</span> เพื่อจองคิวเล่นกับน้อง</p>
       </div>
 
-      <div id="cats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- สร้างการ์ดน้องแมวด้วย JavaScript -->
-      </div>
+      <div id="cats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <div id="section-divider" class="flex items-center justify-center gap-4 text-cream-300">
@@ -236,7 +230,7 @@
       <div class="h-px bg-cream-300 flex-1"></div>
     </div>
 
-    <!-- โซนเมนูเครื่องดื่ม -->
+    <!-- ==================== 3. โซนเมนูเครื่องดื่ม ==================== -->
     <section id="drinks-section" class="scroll-mt-24 transition-all">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
         <div>
@@ -246,9 +240,7 @@
         <p class="text-sm text-latte-600">เลือกระดับความหวานที่ชอบ แล้วกดเพิ่มลงตะกร้าได้เลย</p>
       </div>
 
-      <div id="drinks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- สร้างการ์ดเครื่องดื่มด้วย JavaScript -->
-      </div>
+      <div id="drinks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
   </main>
@@ -261,10 +253,10 @@
     </div>
   </footer>
 
-  <!-- ==================== MODAL 1: หน้าต่างข้อมูลน้องแมว ==================== -->
+  <!-- ==================== MODAL 1: ข้อมูลน้องแมว ==================== -->
   <div id="cat-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/50 backdrop-blur-sm">
     <div id="cat-modal-content" class="relative bg-cream-50 w-full max-w-md rounded-3xl border-2 border-cream-300 shadow-2xl overflow-hidden animate-pop">
-      <button type="button" onclick="closeCatModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-latte-700 flex items-center justify-center shadow-sm border border-cream-300 transition-transform active:scale-90">
+      <button type="button" onclick="closeCatModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-latte-700 flex items-center justify-center shadow-sm border border-cream-300">
         ✕
       </button>
 
@@ -280,14 +272,14 @@
             <span class="text-base">✨</span>
             <div>
               <span class="font-semibold text-latte-800">นิสัยส่วนตัว:</span>
-              <p id="modal-cat-personality" class="text-latte-600 mt-0.5">รายละเอียดนิสัย</p>
+              <p id="modal-cat-personality" class="text-latte-600 mt-0.5"></p>
             </div>
           </div>
           <div class="flex items-center gap-2.5">
             <span class="text-base">🐟</span>
             <div>
               <span class="font-semibold text-latte-800">อาหารโปรด:</span>
-              <span id="modal-cat-food" class="text-latte-600 ml-1">ปลาแซลมอน</span>
+              <span id="modal-cat-food" class="text-latte-600 ml-1"></span>
             </div>
           </div>
           <div>
@@ -302,24 +294,86 @@
         </div>
 
         <div id="cat-reaction-box" class="bg-pastelPink-100/80 border border-pastelPink-200 rounded-2xl p-3.5 text-center transition-all">
-          <p id="cat-reaction-text" class="text-sm font-medium text-latte-800">
-            "เมี๊ยว~ ลองกดปุ่มด้านล่างเพื่อเล่นกับหนูสิ!"
-          </p>
+          <p id="cat-reaction-text" class="text-sm font-medium text-latte-800">"เมี๊ยว~ ลองกดปุ่มด้านล่างเพื่อเล่นกับหนูสิ!"</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <button type="button" onclick="interactWithCat('pet')" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all active:scale-95">
-            <span>🤚</span> ลูบหัวน้อง
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="interactWithCat('pet')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95">
+            <span>🤚</span> ลูบหัว
           </button>
-          <button type="button" onclick="interactWithCat('treat')" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-latte-600 hover:bg-latte-700 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all active:scale-95">
-            <span>🐟</span> ให้อาหารทิพย์
+          <button type="button" onclick="interactWithCat('treat')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-latte-600 hover:bg-latte-700 text-white font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95">
+            <span>🐟</span> ให้อาหาร
+          </button>
+          <button type="button" onclick="bookCurrentModalCat()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95">
+            <span>📅</span> จองตัวนี้
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== DRAWER 2: ตะกร้าสินค้า ==================== -->
+  <!-- ==================== MODAL 2: จองคิวเล่นกับน้องแมว ==================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/50 backdrop-blur-sm">
+    <div class="bg-cream-50 w-full max-w-md rounded-3xl border-2 border-cream-300 shadow-2xl p-6 space-y-4 animate-pop relative">
+      <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-cream-200 text-latte-700 flex items-center justify-center border border-cream-300">✕</button>
+
+      <div>
+        <span class="text-xs font-bold text-pastelPink-500 uppercase">Cat Reservation</span>
+        <h4 class="text-xl font-bold text-latte-800">📅 จองเวลาเล่นกับน้องแมว</h4>
+        <p class="text-xs text-latte-500 mt-0.5">เลือกน้องแมวที่อยากเจอและรอบเวลา รายการจะถูกส่งไปที่ระบบหลังบ้านอัตโนมัติ</p>
+      </div>
+
+      <form id="booking-form" onsubmit="submitCatBooking(event)" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">ชื่อผู้จอง</label>
+          <input type="text" id="booking-customer-name" required placeholder="เช่น คุณสมหญิง / ลูกค้าทั่วไป" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">เลือกน้องแมวประจำร้าน</label>
+          <select id="booking-cat-select" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-latte-700 mb-1">วันที่เข้าใช้บริการ</label>
+            <input type="date" id="booking-date" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-latte-700 mb-1">รอบเวลา</label>
+            <select id="booking-slot" class="w-full px-3 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+              <option value="10:30 - 11:30 น.">10:30 - 11:30 น.</option>
+              <option value="12:00 - 13:00 น.">12:00 - 13:00 น.</option>
+              <option value="14:00 - 15:00 น.">14:00 - 15:00 น.</option>
+              <option value="16:00 - 17:00 น.">16:00 - 17:00 น.</option>
+              <option value="18:00 - 19:00 น.">18:00 - 19:00 น.</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">จำนวนคน (ท่าน)</label>
+          <select id="booking-guests" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+            <option value="1 ท่าน">1 ท่าน</option>
+            <option value="2 ท่าน">2 ท่าน</option>
+            <option value="3 ท่าน">3 ท่าน</option>
+            <option value="4 ท่าน">4 ท่าน</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">หมายเหตุเพิ่มเติม (ไม่บังคับ)</label>
+          <input type="text" id="booking-note" placeholder="เช่น อยากได้มุมหน้าต่าง หรือเตรียมขนมแมวเลียเพิ่ม" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-md transition-all">
+          ยืนยันการจองน้องแมว 🐾
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER/MODAL 3: ตะกร้าสินค้า ==================== -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-latte-800/40 backdrop-blur-xs">
     <div class="w-full max-w-md bg-cream-50 h-full shadow-2xl border-l border-cream-300 flex flex-col justify-between animate-pop">
       <div class="p-5 bg-white border-b border-cream-300 flex items-center justify-between">
@@ -330,7 +384,7 @@
             <p class="text-xs text-latte-500">ตรวจสอบรายการและระดับความหวาน</p>
           </div>
         </div>
-        <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-latte-700 flex items-center justify-center transition-colors">
+        <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-latte-700 flex items-center justify-center">
           ✕
         </button>
       </div>
@@ -349,14 +403,14 @@
           </div>
         </div>
 
-        <button type="button" id="checkout-btn" onclick="confirmOrder()" disabled class="w-full py-3.5 rounded-2xl bg-latte-700 hover:bg-latte-800 disabled:bg-cream-300 disabled:text-latte-500 disabled:cursor-not-allowed text-white font-semibold text-base shadow-md transition-all active:scale-98">
+        <button type="button" id="checkout-btn" onclick="confirmOrder()" disabled class="w-full py-3.5 rounded-2xl bg-latte-700 hover:bg-latte-800 disabled:bg-cream-300 disabled:text-latte-500 disabled:cursor-not-allowed text-white font-semibold text-base shadow-md transition-all">
           ยืนยันการสั่งซื้อ ✨
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: ใบเสร็จสรุปออเดอร์ ==================== -->
+  <!-- ==================== MODAL 4: ใบเสร็จสรุปออเดอร์ ==================== -->
   <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/60 backdrop-blur-sm">
     <div class="bg-white w-full max-w-sm rounded-3xl border-2 border-cream-300 shadow-2xl p-6 text-center space-y-5 animate-pop relative overflow-hidden">
       <div class="w-16 h-16 mx-auto bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl shadow-inner">
@@ -393,15 +447,120 @@
     </div>
   </div>
 
-  <!-- Toast แจ้งเตือน -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
-    <div class="bg-latte-800 text-white px-5 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2">
-      <span>🧋</span>
-      <span id="toast-message">เพิ่มลงตะกร้าแล้ว!</span>
+  <!-- ==================== MODAL 5: ลงชื่อเข้าใช้ & เข้าสู่ระบบ ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/50 backdrop-blur-sm">
+    <div class="bg-cream-50 w-full max-w-md rounded-3xl border-2 border-cream-300 shadow-2xl p-6 space-y-4 animate-pop relative">
+      <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-cream-200 text-latte-700 flex items-center justify-center border border-cream-300">✕</button>
+
+      <!-- แท็บสลับ ลงชื่อเข้าใช้ (สมัครสมาชิก) / เข้าสู่ระบบ -->
+      <div class="flex bg-cream-200 p-1 rounded-2xl border border-cream-300 mr-8">
+        <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          ลงชื่อเข้าใช้ (สมัคร)
+        </button>
+        <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          เข้าสู่ระบบ
+        </button>
+      </div>
+
+      <!-- ฟอร์มลงชื่อเข้าใช้ (สมัครสมาชิกใหม่) -->
+      <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">ชื่อ-นามสกุล หรือชื่อเล่น</label>
+          <input type="text" id="reg-name" required placeholder="เช่น น้องเหมียวเลิฟเวอร์" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">อีเมลหรือชื่อผู้ใช้</label>
+          <input type="text" id="reg-username" required placeholder="เช่น catlover@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">รหัสผ่าน</label>
+          <input type="password" id="reg-password" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-sm shadow-md transition-all">
+          ลงชื่อเข้าใช้งานทันที ✨
+        </button>
+      </form>
+
+      <!-- ฟอร์มเข้าสู่ระบบ -->
+      <form id="login-form" onsubmit="handleLogin(event)" class="hidden space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">อีเมลหรือชื่อผู้ใช้</label>
+          <input type="text" id="login-username" required placeholder="กรอกอีเมลหรือชื่อผู้ใช้" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">รหัสผ่าน</label>
+          <input type="password" id="login-password" required placeholder="กรอกรหัสผ่าน" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-md transition-all">
+          เข้าสู่ระบบ 🐾
+        </button>
+      </form>
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
+  <!-- ==================== MODAL 6: ระบบหลังบ้าน (Back Office) ==================== -->
+  <div id="backoffice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-latte-800/60 backdrop-blur-sm">
+    <div class="bg-cream-50 w-full max-w-4xl max-h-[90vh] rounded-3xl border-2 border-cream-300 shadow-2xl flex flex-col overflow-hidden animate-pop">
+      
+      <!-- ส่วนหัวหลังบ้าน -->
+      <div class="p-5 bg-white border-b border-cream-300 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Back Office Dashboard</span>
+          <h4 class="text-xl font-bold text-latte-800">📋 หลังบ้าน — เช็กการจองแมว & รายการซื้อเครื่องดื่ม</h4>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearBackofficeLogs()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-semibold transition-all">
+            ล้างประวัติ
+          </button>
+          <button type="button" onclick="closeBackofficeModal()" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-latte-700 flex items-center justify-center border border-cream-300">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- การ์ดสรุปยอด -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 sm:px-6 bg-cream-100 border-b border-cream-300">
+        <div class="bg-white rounded-2xl p-3.5 border border-cream-200">
+          <p class="text-xs text-latte-500">การจองน้องแมวทั้งหมด</p>
+          <p id="bo-stat-bookings" class="text-2xl font-extrabold text-pastelPink-500 mt-0.5">0 รายการ</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-cream-200">
+          <p class="text-xs text-latte-500">ออเดอร์เครื่องดื่มทั้งหมด</p>
+          <p id="bo-stat-orders" class="text-2xl font-extrabold text-latte-800 mt-0.5">0 ออเดอร์</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-cream-200">
+          <p class="text-xs text-latte-500">ยอดขายเครื่องดื่มรวม</p>
+          <p id="bo-stat-revenue" class="text-2xl font-extrabold text-emerald-600 mt-0.5">0 ฿</p>
+        </div>
+      </div>
+
+      <!-- แท็บสลับดูข้อมูลในหลังบ้าน -->
+      <div class="px-4 sm:px-6 pt-3 bg-cream-50 flex flex-wrap gap-2 border-b border-cream-200">
+        <button type="button" id="bo-tab-bookings" onclick="switchBackofficeTab('bookings')" class="px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold transition-all">
+          🐾 รายการจองน้องแมว
+        </button>
+        <button type="button" id="bo-tab-orders" onclick="switchBackofficeTab('orders')" class="px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold transition-all">
+          🧋 รายการซื้อเครื่องดื่ม
+        </button>
+        <button type="button" id="bo-tab-users" onclick="switchBackofficeTab('users')" class="px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold transition-all">
+          👤 รายชื่อสมาชิกที่ลงชื่อเข้าใช้
+        </button>
+      </div>
+
+      <!-- พื้นที่แสดงตาราง/รายการ -->
+      <div id="backoffice-content" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือน -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div class="bg-latte-800 text-white px-5 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2">
+      <span>🐾</span>
+      <span id="toast-message">ดำเนินการเรียบร้อยแล้ว!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     const catsData = [
       {
@@ -527,109 +686,84 @@
     ];
 
     const drinksData = [
-      {
-        id: 'thai-tea',
-        name: 'ชาไทยเย็นสูตรเหมียว',
-        price: 65,
-        desc: 'ชาไทยแท้ชงสด หอมเข้มข้น ผสมนมสดเนื้อละมุน สีส้มสดใสเหมือนน้องชาไทย',
-        badge: 'ขายดีอันดับ 1',
-        color: 'bg-orange-100',
-        emoji: '🧋'
-      },
-      {
-        id: 'honey-americano',
-        name: 'อเมริกาโน่น้ำผึ้งมะนาว',
-        price: 75,
-        desc: 'เมล็ดกาแฟคั่วกลางหอมกรุ่น ตัดรสด้วยน้ำผึ้งดอกไม้ป่าและมะนาวสด สดชื่นตื่นเต็มตา',
-        badge: 'สดชื่นแนะนำ',
-        color: 'bg-amber-100',
-        emoji: '🍋'
-      },
-      {
-        id: 'matcha-latte',
-        name: 'มัทฉะลาเต้อุ้งเท้าแมว',
-        price: 85,
-        desc: 'ผงมัทฉะแท้จากอุจิ ตีกับนมสดเนียนนุ่ม กลมกล่อม ไม่ขมฝาด หอมกลิ่นชาเขียวแท้',
-        badge: 'พรีเมียม',
-        color: 'bg-emerald-100',
-        emoji: '🍵'
-      },
-      {
-        id: 'caramel-macchiato',
-        name: 'คาราเมลมัคคิอาโต้',
-        price: 85,
-        desc: 'เอสเพรสโซช็อตเข้มข้น ราดบนฟองนมนุ่มฟูและซอสคาราเมลโฮมเมดหอมหวาน',
-        badge: 'ยอดนิยม',
-        color: 'bg-yellow-100',
-        emoji: '☕'
-      },
-      {
-        id: 'strawberry-milk',
-        name: 'นมสดสตรอว์เบอร์รีเกาหลี',
-        price: 80,
-        desc: 'ซอสสตรอว์เบอร์รีเนื้อฉ่ำกวนเอง ท็อปด้วยนมสดเย็นเจี๊ยบ หวานอมเปรี้ยวละมุนใจ',
-        badge: 'ไร้คาเฟอีน',
-        color: 'bg-pink-100',
-        emoji: '🍓'
-      },
-      {
-        id: 'iced-cocoa',
-        name: 'โกโก้เย็นเข้มข้นพรีเมียม',
-        price: 70,
-        desc: 'โกโก้แท้ 100% ชงเข้มข้นถึงใจ หวานมันกำลังดี เอาใจสายช็อกโกแลตเลิฟเวอร์',
-        badge: 'เข้มข้น',
-        color: 'bg-stone-200',
-        emoji: '🍫'
-      }
+      { id: 'thai-tea', name: 'ชาไทยเย็นสูตรเหมียว', price: 65, desc: 'ชาไทยแท้ชงสด หอมเข้มข้น ผสมนมสดเนื้อละมุน สีส้มสดใสเหมือนน้องชาไทย', badge: 'ขายดีอันดับ 1', color: 'bg-orange-100', emoji: '🧋' },
+      { id: 'honey-americano', name: 'อเมริกาโน่น้ำผึ้งมะนาว', price: 75, desc: 'เมล็ดกาแฟคั่วกลางหอมกรุ่น ตัดรสด้วยน้ำผึ้งดอกไม้ป่าและมะนาวสด สดชื่นตื่นเต็มตา', badge: 'สดชื่นแนะนำ', color: 'bg-amber-100', emoji: '🍋' },
+      { id: 'matcha-latte', name: 'มัทฉะลาเต้อุ้งเท้าแมว', price: 85, desc: 'ผงมัทฉะแท้จากอุจิ ตีกับนมสดเนียนนุ่ม กลมกล่อม ไม่ขมฝาด หอมกลิ่นชาเขียวแท้', badge: 'พรีเมียม', color: 'bg-emerald-100', emoji: '🍵' },
+      { id: 'caramel-macchiato', name: 'คาราเมลมัคคิอาโต้', price: 85, desc: 'เอสเพรสโซช็อตเข้มข้น ราดบนฟองนมนุ่มฟูและซอสคาราเมลโฮมเมดหอมหวาน', badge: 'ยอดนิยม', color: 'bg-yellow-100', emoji: '☕' },
+      { id: 'strawberry-milk', name: 'นมสดสตรอว์เบอร์รีเกาหลี', price: 80, desc: 'ซอสสตรอว์เบอร์รีเนื้อฉ่ำกวนเอง ท็อปด้วยนมสดเย็นเจี๊ยบ หวานอมเปรี้ยวละมุนใจ', badge: 'ไร้คาเฟอีน', color: 'bg-pink-100', emoji: '🍓' },
+      { id: 'iced-cocoa', name: 'โกโก้เย็นเข้มข้นพรีเมียม', price: 70, desc: 'โกโก้แท้ 100% ชงเข้มข้นถึงใจ หวานมันกำลังดี เอาใจสายช็อกโกแลตเลิฟเวอร์', badge: 'เข้มข้น', color: 'bg-stone-200', emoji: '🍫' }
     ];
 
-    const sweetnessOptions = [
-      { label: 'หวานปกติ 100%', short: '100%' },
-      { label: 'หวานน้อย 50%', short: '50%' },
-      { label: 'ไม่หวาน 0%', short: '0%' }
-    ];
-
-    let selectedSweetness = {};
-    drinksData.forEach(d => {
-      selectedSweetness[d.id] = sweetnessOptions[0].label;
-    });
+    const STORAGE_KEYS = {
+      users: 'meow_cafe_users_v1',
+      currentUser: 'meow_cafe_current_user_v1',
+      bookings: 'meow_cafe_bookings_v1',
+      orders: 'meow_cafe_orders_v1',
+      queueCounter: 'meow_cafe_queue_v1'
+    };
 
     let cart = [];
+    let selectedSweetness = {};
     let currentModalCat = null;
-    let queueCounter = 1;
+    let currentBackofficeTab = 'bookings';
+    let audioInitialized = false;
+    let meowSynth = null;
+    let popSynth = null;
 
-    async function playCatSound(type) {
+    function loadJson(key, fallback) {
       try {
-        if (typeof Tone === 'undefined') return;
-        await Tone.start();
-        const synth = new Tone.Synth({
-          oscillator: { type: 'triangle' },
-          envelope: { attack: 0.08, decay: 0.2, sustain: 0.1, release: 0.3 }
-        }).toDestination();
-        synth.volume.value = -8;
-
-        const now = Tone.now();
-        if (type === 'pet') {
-          synth.triggerAttack('E5', now);
-          synth.frequency.exponentialRampToValueAtTime(880, now + 0.15);
-          synth.frequency.exponentialRampToValueAtTime(520, now + 0.4);
-          synth.triggerRelease(now + 0.42);
-        } else if (type === 'treat') {
-          synth.triggerAttackRelease('C5', '16n', now);
-          synth.triggerAttackRelease('E5', '16n', now + 0.08);
-          synth.triggerAttackRelease('G5', '8n', now + 0.16);
-        } else if (type === 'add') {
-          synth.triggerAttackRelease('G5', '32n', now);
-        }
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
       } catch (e) {
-        // ทำงานต่อได้แม้เบราว์เซอร์จำกัดการเล่นเสียงอัตโนมัติ
+        return fallback;
       }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    async function initSound() {
+      if (audioInitialized) return;
+      try {
+        await Tone.start();
+        meowSynth = new Tone.Synth({
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.05, decay: 0.25, sustain: 0.2, release: 0.4 }
+        }).toDestination();
+
+        popSynth = new Tone.MembraneSynth({
+          pitchDecay: 0.02,
+          octaves: 3,
+          envelope: { attack: 0.001, decay: 0.12, sustain: 0, release: 0.1 }
+        }).toDestination();
+
+        audioInitialized = true;
+      } catch (e) {}
+    }
+
+    function playMeowSound() {
+      initSound().then(() => {
+        if (!meowSynth) return;
+        const now = Tone.now();
+        meowSynth.frequency.setValueAtTime(520, now);
+        meowSynth.frequency.exponentialRampToValueAtTime(760, now + 0.14);
+        meowSynth.frequency.exponentialRampToValueAtTime(430, now + 0.45);
+        meowSynth.triggerAttackRelease('A4', '0.45', now);
+      });
+    }
+
+    function playPopSound() {
+      initSound().then(() => {
+        if (!popSynth) return;
+        popSynth.triggerAttackRelease('C5', '0.1');
+      });
     }
 
     function renderCats() {
       const grid = document.getElementById('cats-grid');
-      if (!grid) return;
-
       grid.innerHTML = catsData.map(cat => `
         <div class="bg-white rounded-3xl border border-cream-300 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group">
           <div>
@@ -645,15 +779,16 @@
             <div class="p-5 pb-3 text-center">
               <h4 class="text-xl font-bold text-latte-800">${cat.name}</h4>
               <p class="text-xs text-latte-500 mt-0.5">${cat.breed}</p>
-              <p class="text-sm text-latte-600 mt-3 line-clamp-2 leading-relaxed">
-                "${cat.personality}"
-              </p>
+              <p class="text-sm text-latte-600 mt-3 line-clamp-2 leading-relaxed">"${cat.personality}"</p>
             </div>
           </div>
 
-          <div class="p-5 pt-2">
-            <button type="button" onclick="openCatModal('${cat.id}')" class="w-full py-2.5 px-4 rounded-2xl bg-cream-100 hover:bg-pastelPink-400 text-latte-800 hover:text-white border border-cream-300 hover:border-pastelPink-400 font-semibold text-sm transition-all flex items-center justify-center gap-2 active:scale-95">
-              <span>🐾</span> ดูข้อมูลน้องแมว
+          <div class="p-5 pt-2 grid grid-cols-2 gap-2">
+            <button type="button" onclick="openCatModal('${cat.id}')" class="py-2.5 px-3 rounded-2xl bg-cream-100 hover:bg-pastelPink-400 text-latte-800 hover:text-white border border-cream-300 hover:border-pastelPink-400 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <span>🐾</span> ดูข้อมูล
+            </button>
+            <button type="button" onclick="openBookingModal('${cat.id}')" class="py-2.5 px-3 rounded-2xl bg-pastelPink-100 hover:bg-pastelPink-400 text-pastelPink-500 hover:text-white border border-pastelPink-200 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <span>📅</span> จองตัวนี้
             </button>
           </div>
         </div>
@@ -662,10 +797,14 @@
 
     function renderDrinks() {
       const grid = document.getElementById('drinks-grid');
-      if (!grid) return;
+      const sweetnessOptions = [
+        { label: 'หวานปกติ 100%', short: '100%' },
+        { label: 'หวานน้อย 50%', short: '50%' },
+        { label: 'ไม่หวาน 0%', short: '0%' }
+      ];
 
       grid.innerHTML = drinksData.map(drink => {
-        const currentSweet = selectedSweetness[drink.id];
+        selectedSweetness[drink.id] = sweetnessOptions[0].label;
         return `
           <div class="bg-white rounded-3xl border border-cream-300 shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
             <div>
@@ -684,30 +823,22 @@
                 </div>
               </div>
 
-              <p class="text-xs sm:text-sm text-latte-600 mt-3 leading-relaxed">
-                ${drink.desc}
-              </p>
+              <p class="text-xs sm:text-sm text-latte-600 mt-3 leading-relaxed">${drink.desc}</p>
 
               <div class="mt-4">
                 <label class="block text-xs font-semibold text-latte-700 mb-1.5">เลือกระดับความหวาน:</label>
                 <div class="grid grid-cols-3 gap-1.5 bg-cream-100 p-1 rounded-xl border border-cream-200">
-                  ${sweetnessOptions.map(opt => {
-                    const isSelected = currentSweet === opt.label;
-                    const cls = isSelected
-                      ? 'bg-latte-700 text-white shadow-xs'
-                      : 'bg-transparent text-latte-700 hover:bg-white/70';
-                    return `
-                      <button type="button" onclick="selectSweetness('${drink.id}', '${opt.label}')" class="py-1.5 px-2 rounded-lg text-xs font-medium transition-all ${cls}">
-                        ${opt.short}
-                      </button>
-                    `;
-                  }).join('')}
+                  ${sweetnessOptions.map((opt, idx) => `
+                    <button type="button" id="sweet-btn-${drink.id}-${idx}" onclick="selectSweetness('${drink.id}', '${opt.label}')" class="sweet-btn-${drink.id} py-1.5 px-2 rounded-lg text-xs font-medium transition-all ${idx === 0 ? 'bg-latte-700 text-white shadow-xs' : 'bg-transparent text-latte-700 hover:bg-white/70'}">
+                      ${opt.short}
+                    </button>
+                  `).join('')}
                 </div>
               </div>
             </div>
 
-            <button type="button" onclick="addToCart('${drink.id}')" class="w-full py-3 px-4 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 active:scale-95">
-              <span>🛒</span> เพิ่มลงตะกร้า • ${drink.price} ฿
+            <button type="button" onclick="addToCart('${drink.id}')" class="w-full py-2.5 px-4 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 active:scale-95">
+              <span>🛒</span> เพิ่มลงตะกร้า
             </button>
           </div>
         `;
@@ -715,218 +846,33 @@
     }
 
     function selectSweetness(drinkId, label) {
+      playPopSound();
       selectedSweetness[drinkId] = label;
-      renderDrinks();
-    }
-
-    function addToCart(drinkId) {
-      const drink = drinksData.find(d => d.id === drinkId);
-      if (!drink) return;
-
-      const sweetness = selectedSweetness[drinkId] || 'หวานปกติ 100%';
-      const key = `${drink.id}__${sweetness}`;
-      const existing = cart.find(item => item.key === key);
-
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          key,
-          id: drink.id,
-          name: drink.name,
-          price: drink.price,
-          sweetness,
-          qty: 1,
-          emoji: drink.emoji
-        });
-      }
-
-      playCatSound('add');
-      updateCartUI();
-      showToast(`เพิ่ม "${drink.name}" (${sweetness}) แล้ว!`);
-    }
-
-    function updateCartQty(key, delta) {
-      const idx = cart.findIndex(item => item.key === key);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
-      }
-      updateCartUI();
-    }
-
-    function removeCartItem(key) {
-      cart = cart.filter(item => item.key !== key);
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const badge = document.getElementById('cart-badge');
-      const container = document.getElementById('cart-items-container');
-      const totalCupsEl = document.getElementById('cart-total-cups');
-      const totalPriceEl = document.getElementById('cart-total-price');
-      const checkoutBtn = document.getElementById('checkout-btn');
-
-      const totalCups = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      badge.textContent = totalCups;
-      totalCupsEl.textContent = `${totalCups} แก้ว`;
-      totalPriceEl.textContent = `${totalPrice.toLocaleString()} ฿`;
-      checkoutBtn.disabled = cart.length === 0;
-
-      if (cart.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-14 space-y-2 text-latte-500">
-            <p class="text-4xl">☕</p>
-            <p class="font-medium text-latte-700">ยังไม่มีเครื่องดื่มในตะกร้า</p>
-            <p class="text-xs">เลือกเมนูอร่อยๆ แล้วกดเพิ่มลงตะกร้าได้เลย</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = cart.map(item => `
-        <div class="bg-white rounded-2xl p-3.5 border border-cream-200 shadow-xs flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-xl bg-cream-100 flex items-center justify-center text-2xl shrink-0">
-              ${item.emoji}
-            </div>
-            <div class="min-w-0">
-              <p class="font-bold text-sm text-latte-800 truncate">${item.name}</p>
-              <p class="text-xs text-latte-500">${item.sweetness} • ${item.price} ฿/แก้ว</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="updateCartQty('${item.key}', -1)" class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-latte-800 font-bold text-sm flex items-center justify-center">-</button>
-            <span class="w-6 text-center text-sm font-bold text-latte-800">${item.qty}</span>
-            <button type="button" onclick="updateCartQty('${item.key}', 1)" class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-latte-800 font-bold text-sm flex items-center justify-center">+</button>
-            <button type="button" onclick="removeCartItem('${item.key}')" class="w-7 h-7 rounded-lg text-rose-500 hover:bg-rose-50 text-xs flex items-center justify-center" title="ลบรายการ">✕</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function toggleCart(show) {
-      const drawer = document.getElementById('cart-drawer');
-      if (show) {
-        drawer.classList.remove('hidden');
-        drawer.classList.add('flex');
-      } else {
-        drawer.classList.add('hidden');
-        drawer.classList.remove('flex');
-      }
-    }
-
-    function confirmOrder() {
-      if (cart.length === 0) return;
-
-      const queueCode = `#M${String(queueCounter).padStart(2, '0')}`;
-      queueCounter += 1;
-
-      const totalCups = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const thankCat = catsData[Math.floor(Math.random() * catsData.length)];
-
-      document.getElementById('receipt-queue').textContent = queueCode;
-      document.getElementById('receipt-items-list').innerHTML = cart.map(item => `
-        <div class="flex justify-between items-center">
-          <span>${item.emoji} ${item.name} (${item.sweetness}) x${item.qty}</span>
-          <span class="font-semibold">${(item.price * item.qty).toLocaleString()} ฿</span>
-        </div>
-      `).join('');
-      document.getElementById('receipt-total').textContent = `${totalPrice.toLocaleString()} ฿`;
-      document.getElementById('receipt-cat-icon').innerHTML = `<div class="w-10 h-10">${thankCat.svg}</div>`;
-      document.getElementById('receipt-cat-thanks').textContent = `"ขอบคุณที่สั่ง ${totalCups} แก้วนะงับ! รอรับเครื่องดื่มสักครู่น้า เมี๊ยว~"`;
-
-      cart = [];
-      updateCartUI();
-      toggleCart(false);
-
-      const receiptModal = document.getElementById('receipt-modal');
-      receiptModal.classList.remove('hidden');
-      receiptModal.classList.add('flex');
-      playCatSound('treat');
-    }
-
-    function closeReceiptModal() {
-      const receiptModal = document.getElementById('receipt-modal');
-      receiptModal.classList.add('hidden');
-      receiptModal.classList.remove('flex');
-    }
-
-    function openCatModal(catId) {
-      const cat = catsData.find(c => c.id === catId);
-      if (!cat) return;
-      currentModalCat = { ...cat, currentAffection: cat.affection };
-
-      document.getElementById('modal-cat-banner').className = `pt-8 pb-6 px-6 text-center relative ${cat.bgColor}`;
-      document.getElementById('modal-cat-avatar').innerHTML = cat.svg;
-      document.getElementById('modal-cat-breed').textContent = cat.breed;
-      document.getElementById('modal-cat-name').textContent = cat.name;
-      document.getElementById('modal-cat-personality').textContent = cat.personality;
-      document.getElementById('modal-cat-food').textContent = cat.food;
-      document.getElementById('cat-reaction-text').textContent = `"เมี๊ยว~ ลองกดปุ่มด้านล่างเพื่อเล่นกับ${cat.name}สิ!"`;
-
-      updateAffectionBar(currentModalCat.currentAffection);
-
-      const modal = document.getElementById('cat-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCatModal() {
-      const modal = document.getElementById('cat-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      currentModalCat = null;
-    }
-
-    function updateAffectionBar(level) {
-      const pct = Math.min(100, Math.max(20, (level / 5) * 100));
-      document.getElementById('modal-cat-affection-text').textContent = `${level} / 5`;
-      document.getElementById('modal-cat-affection-bar').style.width = `${pct}%`;
-    }
-
-    function interactWithCat(actionType) {
-      if (!currentModalCat) return;
-      const list = actionType === 'pet' ? currentModalCat.petReactions : currentModalCat.treatReactions;
-      const msg = list[Math.floor(Math.random() * list.length)];
-      document.getElementById('cat-reaction-text').textContent = `"${msg}"`;
-
-      currentModalCat.currentAffection = Math.min(5, currentModalCat.currentAffection + 0.5);
-      updateAffectionBar(Number(currentModalCat.currentAffection.toFixed(1)));
-
-      playCatSound(actionType);
-      spawnHeartEffect(actionType === 'pet' ? '💖' : '🐟');
-    }
-
-    function spawnHeartEffect(symbol) {
-      const box = document.getElementById('cat-modal-content');
-      if (!box) return;
-      const el = document.createElement('div');
-      el.className = 'floating-heart text-2xl';
-      el.textContent = symbol;
-      el.style.left = `${25 + Math.random() * 50}%`;
-      el.style.top = `${45 + Math.random() * 20}%`;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 1200);
+      const options = ['หวานปกติ 100%', 'หวานน้อย 50%', 'ไม่หวาน 0%'];
+      options.forEach((opt, idx) => {
+        const btn = document.getElementById(`sweet-btn-${drinkId}-${idx}`);
+        if (!btn) return;
+        if (opt === label) {
+          btn.className = `sweet-btn-${drinkId} py-1.5 px-2 rounded-lg text-xs font-medium transition-all bg-latte-700 text-white shadow-xs`;
+        } else {
+          btn.className = `sweet-btn-${drinkId} py-1.5 px-2 rounded-lg text-xs font-medium transition-all bg-transparent text-latte-700 hover:bg-white/70`;
+        }
+      });
     }
 
     function switchTab(tab) {
+      playPopSound();
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-latte-600 hover:text-latte-800 transition-all';
+      });
+      const activeBtn = document.getElementById(`tab-${tab}`);
+      if (activeBtn) {
+        activeBtn.className = 'tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-latte-800 shadow-sm';
+      }
+
       const catsSec = document.getElementById('cats-section');
       const drinksSec = document.getElementById('drinks-section');
       const divider = document.getElementById('section-divider');
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = 'tab-btn px-3.5 py-1.5 rounded-xl text-sm font-medium text-latte-600 hover:text-latte-800 transition-all';
-      });
-
-      const activeBtn = document.getElementById(`tab-${tab}`);
-      if (activeBtn) {
-        activeBtn.className = 'tab-btn active px-3.5 py-1.5 rounded-xl text-sm font-medium transition-all bg-white text-latte-800 shadow-sm';
-      }
 
       if (tab === 'all') {
         catsSec.classList.remove('hidden');
@@ -943,24 +889,564 @@
       }
     }
 
-    let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-message');
-      msgEl.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2000);
+    function openCatModal(catId) {
+      const cat = catsData.find(c => c.id === catId);
+      if (!cat) return;
+      currentModalCat = cat;
+      playMeowSound();
+
+      document.getElementById('modal-cat-banner').className = `${cat.bgColor} pt-8 pb-6 px-6 text-center relative`;
+      document.getElementById('modal-cat-avatar').innerHTML = cat.svg;
+      document.getElementById('modal-cat-breed').textContent = cat.breed;
+      document.getElementById('modal-cat-name').textContent = cat.name;
+      document.getElementById('modal-cat-personality').textContent = cat.personality;
+      document.getElementById('modal-cat-food').textContent = cat.food;
+      updateAffectionUI(cat.affection);
+
+      document.getElementById('cat-reaction-text').textContent = `"เมี๊ยว~ ${cat.name} พร้อมให้เล่นแล้วงับ!"`;
+
+      const modal = document.getElementById('cat-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function closeCatModal() {
+      const modal = document.getElementById('cat-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentModalCat = null;
+    }
+
+    function updateAffectionUI(level) {
+      const capped = Math.min(5, level);
+      document.getElementById('modal-cat-affection-text').textContent = `${capped} / 5 ${level > 5 ? '(超ฟิน!)' : ''}`;
+      document.getElementById('modal-cat-affection-bar').style.width = `${(capped / 5) * 100}%`;
+    }
+
+    function interactWithCat(type) {
+      if (!currentModalCat) return;
+      playMeowSound();
+
+      const list = type === 'pet' ? currentModalCat.petReactions : currentModalCat.treatReactions;
+      const msg = list[Math.floor(Math.random() * list.length)];
+      document.getElementById('cat-reaction-text').textContent = `"${msg}"`;
+
+      currentModalCat.affection = Math.min(5, currentModalCat.affection + 0.2);
+      updateAffectionUI(currentModalCat.affection);
+
+      const container = document.getElementById('cat-modal-content');
+      const emojis = type === 'pet' ? ['💖', '💕', '✨', '🐾'] : ['🐟', '🍣', '💖', '😋'];
+      for (let i = 0; i < 4; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart text-2xl';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${25 + Math.random() * 50}%`;
+        el.style.top = `${40 + Math.random() * 25}%`;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+    }
+
+    function bookCurrentModalCat() {
+      const catId = currentModalCat ? currentModalCat.id : 'chathai';
+      closeCatModal();
+      openBookingModal(catId);
+    }
+
+    function openBookingModal(preselectedCatId = 'chathai') {
+      playPopSound();
+      const select = document.getElementById('booking-cat-select');
+      select.innerHTML = catsData.map(c => `<option value="${c.id}">${c.name} — ${c.breed.split(' ')[0]}</option>`).join('');
+      select.value = preselectedCatId;
+
+      const dateInput = document.getElementById('booking-date');
+      if (!dateInput.value) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+
+      const currentUser = loadJson(STORAGE_KEYS.currentUser, null);
+      const nameInput = document.getElementById('booking-customer-name');
+      if (currentUser && !nameInput.value) {
+        nameInput.value = currentUser.name;
+      }
+
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitCatBooking(event) {
+      event.preventDefault();
+      playMeowSound();
+
+      const catId = document.getElementById('booking-cat-select').value;
+      const cat = catsData.find(c => c.id === catId) || catsData[0];
+      const customerName = document.getElementById('booking-customer-name').value.trim();
+      const date = document.getElementById('booking-date').value;
+      const slot = document.getElementById('booking-slot').value;
+      const guests = document.getElementById('booking-guests').value;
+      const note = document.getElementById('booking-note').value.trim();
+
+      const bookings = loadJson(STORAGE_KEYS.bookings, []);
+      const newBooking = {
+        id: 'BK-' + Date.now().toString().slice(-5),
+        customerName,
+        catId: cat.id,
+        catName: cat.name,
+        catBreed: cat.breed,
+        date,
+        slot,
+        guests,
+        note: note || '-',
+        status: 'รอยืนยัน',
+        createdAt: new Date().toLocaleString('th-TH')
+      };
+
+      bookings.unshift(newBooking);
+      saveJson(STORAGE_KEYS.bookings, bookings);
+
+      document.getElementById('booking-note').value = '';
+      closeBookingModal();
+      showToast(`จองคิวเล่นกับ ${cat.name} (${slot}) เรียบร้อยแล้ว!`);
+    }
+
+    function addToCart(drinkId) {
+      const drink = drinksData.find(d => d.id === drinkId);
+      if (!drink) return;
+      playPopSound();
+
+      const sweetness = selectedSweetness[drinkId] || 'หวานปกติ 100%';
+      const existingIndex = cart.findIndex(item => item.id === drinkId && item.sweetness === sweetness);
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({
+          id: drink.id,
+          name: drink.name,
+          price: drink.price,
+          emoji: drink.emoji,
+          sweetness,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`เพิ่ม "${drink.name}" (${sweetness}) ลงตะกร้าแล้ว`);
+    }
+
+    function changeQty(index, delta) {
+      playPopSound();
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      playPopSound();
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const totalCupsEl = document.getElementById('cart-total-cups');
+      const totalPriceEl = document.getElementById('cart-total-price');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalCups = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalCups;
+      totalCupsEl.textContent = `${totalCups} แก้ว`;
+      totalPriceEl.textContent = `${totalPrice} ฿`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-latte-500 space-y-2">
+            <span class="text-5xl">🧋</span>
+            <p class="font-semibold text-latte-700">ยังไม่มีเครื่องดื่มในตะกร้าเลย</p>
+            <p class="text-xs">เลือกเมนูอร่อยๆ แล้วกดเพิ่มลงตะกร้าได้เลยครับ</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-white rounded-2xl p-3.5 border border-cream-300 shadow-2xs flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-cream-100 flex items-center justify-center text-2xl shrink-0">
+              ${item.emoji}
+            </div>
+            <div class="min-w-0">
+              <h5 class="font-bold text-sm text-latte-800 truncate">${item.name}</h5>
+              <p class="text-xs text-latte-500">${item.sweetness}</p>
+              <p class="text-xs font-bold text-latte-700 mt-0.5">${item.price * item.qty} ฿</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-latte-800 font-bold text-sm flex items-center justify-center">-</button>
+            <span class="w-6 text-center text-sm font-bold text-latte-800">${item.qty}</span>
+            <button type="button" onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-latte-800 font-bold text-sm flex items-center justify-center">+</button>
+            <button type="button" onclick="removeFromCart(${idx})" class="ml-1 text-xs text-rose-500 hover:text-rose-700 px-1.5 py-1">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      playPopSound();
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    function confirmOrder() {
+      if (cart.length === 0) return;
+      playMeowSound();
+
+      let queueNum = Number(loadJson(STORAGE_KEYS.queueCounter, 0)) + 1;
+      saveJson(STORAGE_KEYS.queueCounter, queueNum);
+      const queueCode = `#M${String(queueNum).padStart(2, '0')}`;
+
+      const totalCups = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const thankCat = catsData[Math.floor(Math.random() * catsData.length)];
+      const currentUser = loadJson(STORAGE_KEYS.currentUser, null);
+
+      const thanksMessages = [
+        `ขอบคุณที่สั่ง ${totalCups} แก้วนะงับ! รอรับเครื่องดื่มสักครู่น้า เมี๊ยว~`,
+        `ยอดรวม ${totalPrice} ฿ นะงับ เดี๋ยวช่วยเฝ้าบาร์ให้เครื่องดื่มเสร็จไวๆ เลย! 🐾`,
+        `ฟินเลย! จิบเครื่องดื่มให้สบายใจ แล้วมาลูบหัวหนูต่อได้น้า เมี๊ยว~`
+      ];
+      const catThanksText = thanksMessages[Math.floor(Math.random() * thanksMessages.length)];
+
+      const orderRecord = {
+        queue: queueCode,
+        buyerName: currentUser ? currentUser.name : 'ลูกค้าทั่วไป',
+        items: cart.map(i => ({ ...i, lineTotal: i.price * i.qty })),
+        total: totalPrice,
+        totalCups,
+        catName: thankCat.name,
+        catThanks: catThanksText,
+        createdAt: new Date().toLocaleString('th-TH')
+      };
+
+      const orders = loadJson(STORAGE_KEYS.orders, []);
+      orders.unshift(orderRecord);
+      saveJson(STORAGE_KEYS.orders, orders);
+
+      document.getElementById('receipt-queue').textContent = queueCode;
+      document.getElementById('receipt-items-list').innerHTML = orderRecord.items.map(i => `
+        <div class="flex justify-between">
+          <span>${i.emoji} ${i.name} (${i.sweetness}) x${i.qty}</span>
+          <span class="font-semibold">${i.lineTotal} ฿</span>
+        </div>
+      `).join('');
+      document.getElementById('receipt-total').textContent = `${totalPrice} ฿`;
+      document.getElementById('receipt-cat-icon').innerHTML = thankCat.svg;
+      document.getElementById('receipt-cat-thanks').textContent = `"${catThanksText}"`;
+
+      cart = [];
+      updateCartUI();
+      toggleCart(false);
+
+      const receiptModal = document.getElementById('receipt-modal');
+      receiptModal.classList.remove('hidden');
+      receiptModal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const receiptModal = document.getElementById('receipt-modal');
+      receiptModal.classList.add('hidden');
+      receiptModal.classList.remove('flex');
+    }
+
+    function renderAuthHeader() {
+      const authArea = document.getElementById('auth-area');
+      const currentUser = loadJson(STORAGE_KEYS.currentUser, null);
+
+      if (currentUser) {
+        authArea.innerHTML = `
+          <div class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-cream-300 text-xs">
+            <span class="font-semibold text-latte-800 max-w-[110px] truncate">👤 ${currentUser.name}</span>
+            <button type="button" onclick="handleLogout()" class="text-rose-500 hover:text-rose-700 font-semibold">ออก</button>
+          </div>
+        `;
+      } else {
+        authArea.innerHTML = `
+          <button type="button" onclick="openAuthModal('register')" class="px-3 py-2 rounded-xl bg-pastelPink-100 hover:bg-pastelPink-200 text-pastelPink-500 border border-pastelPink-200 font-semibold text-xs transition-all">
+            ลงชื่อเข้าใช้
+          </button>
+          <button type="button" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-semibold text-xs transition-all">
+            เข้าสู่ระบบ
+          </button>
+        `;
+      }
+    }
+
+    function openAuthModal(mode = 'register') {
+      playPopSound();
+      switchAuthMode(mode);
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthMode(mode) {
+      const regTab = document.getElementById('auth-tab-register');
+      const loginTab = document.getElementById('auth-tab-login');
+      const regForm = document.getElementById('register-form');
+      const loginForm = document.getElementById('login-form');
+
+      if (mode === 'register') {
+        regTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-latte-800 shadow-xs';
+        loginTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-latte-600';
+        regForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      } else {
+        loginTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-latte-800 shadow-xs';
+        regTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-latte-600';
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+      }
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      playMeowSound();
+
+      const name = document.getElementById('reg-name').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+
+      const users = loadJson(STORAGE_KEYS.users, []);
+      const existing = users.find(u => u.username.toLowerCase() === username.toLowerCase());
+      if (existing) {
+        showToast('อีเมลหรือชื่อผู้ใช้นี้ถูกใช้งานแล้ว ลองเข้าสู่ระบบได้เลย');
+        switchAuthMode('login');
+        return;
+      }
+
+      const newUser = {
+        name,
+        username,
+        password,
+        registeredAt: new Date().toLocaleString('th-TH')
+      };
+
+      users.unshift(newUser);
+      saveJson(STORAGE_KEYS.users, users);
+      saveJson(STORAGE_KEYS.currentUser, { name: newUser.name, username: newUser.username });
+
+      document.getElementById('register-form').reset();
+      renderAuthHeader();
+      closeAuthModal();
+      showToast(`ลงชื่อเข้าใช้สำเร็จ ยินดีต้อนรับคุณ ${name}!`);
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const users = loadJson(STORAGE_KEYS.users, []);
+      const matched = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+
+      if (!matched) {
+        showToast('ไม่พบข้อมูลผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+        return;
+      }
+
+      playMeowSound();
+      saveJson(STORAGE_KEYS.currentUser, { name: matched.name, username: matched.username });
+      document.getElementById('login-form').reset();
+      renderAuthHeader();
+      closeAuthModal();
+      showToast(`เข้าสู่ระบบแล้ว ยินดีต้อนรับคุณ ${matched.name}!`);
+    }
+
+    function handleLogout() {
+      playPopSound();
+      localStorage.removeItem(STORAGE_KEYS.currentUser);
+      renderAuthHeader();
+      showToast('ออกจากระบบเรียบร้อยแล้ว');
+    }
+
+    function openBackofficeModal() {
+      playPopSound();
+      renderBackofficeStats();
+      switchBackofficeTab(currentBackofficeTab);
+      const modal = document.getElementById('backoffice-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBackofficeModal() {
+      const modal = document.getElementById('backoffice-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderBackofficeStats() {
+      const bookings = loadJson(STORAGE_KEYS.bookings, []);
+      const orders = loadJson(STORAGE_KEYS.orders, []);
+      const totalRevenue = orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+
+      document.getElementById('bo-stat-bookings').textContent = `${bookings.length} รายการ`;
+      document.getElementById('bo-stat-orders').textContent = `${orders.length} ออเดอร์`;
+      document.getElementById('bo-stat-revenue').textContent = `${totalRevenue} ฿`;
+    }
+
+    function switchBackofficeTab(tab) {
+      currentBackofficeTab = tab;
+      const tabs = ['bookings', 'orders', 'users'];
+      tabs.forEach(t => {
+        const el = document.getElementById(`bo-tab-${t}`);
+        if (!el) return;
+        if (t === tab) {
+          el.className = 'px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold transition-all bg-white text-latte-800 border-t border-x border-cream-300';
+        } else {
+          el.className = 'px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold transition-all text-latte-600 hover:text-latte-800';
+        }
+      });
+
+      const content = document.getElementById('backoffice-content');
+      if (tab === 'bookings') {
+        const bookings = loadJson(STORAGE_KEYS.bookings, []);
+        if (bookings.length === 0) {
+          content.innerHTML = `<div class="text-center py-12 text-latte-500 text-sm">ยังไม่มีรายการจองน้องแมวในระบบหลังบ้าน</div>`;
+          return;
+        }
+        content.innerHTML = bookings.map((b, i) => `
+          <div class="bg-white rounded-2xl p-4 border border-cream-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-pastelPink-100 text-pastelPink-500 text-xs font-bold">🐾 แมว: ${b.catName}</span>
+                <span class="text-xs font-bold text-latte-800">ผู้จอง: ${b.customerName}</span>
+                <span class="text-[11px] text-latte-400">#${b.id}</span>
+              </div>
+              <p class="text-xs text-latte-600">
+                📅 วันที่: <strong>${b.date}</strong> • ⏰ รอบ: <strong>${b.slot}</strong> • 👥 จำนวน: <strong>${b.guests}</strong>
+              </p>
+              <p class="text-xs text-latte-500">หมายเหตุ: ${b.note} • บันทึกเมื่อ: ${b.createdAt}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="toggleBookingStatus(${i})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${b.status === 'ยืนยันแล้ว' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">
+                ${b.status} (คลิกเปลี่ยน)
+              </button>
+            </div>
+          </div>
+        `).join('');
+      } else if (tab === 'orders') {
+        const orders = loadJson(STORAGE_KEYS.orders, []);
+        if (orders.length === 0) {
+          content.innerHTML = `<div class="text-center py-12 text-latte-500 text-sm">ยังไม่มีรายการซื้อเครื่องดื่มในระบบหลังบ้าน</div>`;
+          return;
+        }
+        content.innerHTML = orders.map(o => `
+          <div class="bg-white rounded-2xl p-4 border border-cream-300 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-200 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-latte-700 text-white text-xs font-bold">คิว ${o.queue}</span>
+                <span class="text-xs font-semibold text-latte-800">ผู้สั่ง: ${o.buyerName}</span>
+                <span class="text-xs text-pastelPink-500">• น้องแมวขอบคุณ: ${o.catName}</span>
+              </div>
+              <span class="text-xs text-latte-400">${o.createdAt}</span>
+            </div>
+            <div class="space-y-1 text-xs text-latte-700">
+              ${o.items.map(item => `
+                <div class="flex justify-between">
+                  <span>${item.emoji} ${item.name} (${item.sweetness}) x${item.qty}</span>
+                  <span class="font-semibold">${item.lineTotal} ฿</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-cream-200 text-sm font-bold text-latte-800">
+              <span>รวม ${o.totalCups} แก้ว</span>
+              <span class="text-emerald-600">ยอดรวม ${o.total} ฿</span>
+            </div>
+          </div>
+        `).join('');
+      } else if (tab === 'users') {
+        const users = loadJson(STORAGE_KEYS.users, []);
+        if (users.length === 0) {
+          content.innerHTML = `<div class="text-center py-12 text-latte-500 text-sm">ยังไม่มีสมาชิกที่ลงชื่อเข้าใช้</div>`;
+          return;
+        }
+        content.innerHTML = users.map(u => `
+          <div class="bg-white rounded-2xl p-4 border border-cream-300 flex items-center justify-between gap-3 text-xs">
+            <div>
+              <p class="font-bold text-sm text-latte-800">👤 ${u.name}</p>
+              <p class="text-latte-600 mt-0.5">บัญชี: ${u.username}</p>
+            </div>
+            <span class="text-latte-400">สมัครเมื่อ: ${u.registeredAt}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleBookingStatus(index) {
+      playPopSound();
+      const bookings = loadJson(STORAGE_KEYS.bookings, []);
+      if (!bookings[index]) return;
+      bookings[index].status = bookings[index].status === 'ยืนยันแล้ว' ? 'รอยืนยัน' : 'ยืนยันแล้ว';
+      saveJson(STORAGE_KEYS.bookings, bookings);
+      switchBackofficeTab('bookings');
+    }
+
+    function clearBackofficeLogs() {
+      playPopSound();
+      localStorage.removeItem(STORAGE_KEYS.bookings);
+      localStorage.removeItem(STORAGE_KEYS.orders);
+      localStorage.removeItem(STORAGE_KEYS.queueCounter);
+      renderBackofficeStats();
+      switchBackofficeTab(currentBackofficeTab);
+      showToast('ล้างประวัติการจองและออเดอร์เรียบร้อยแล้ว');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
       renderCats();
       renderDrinks();
       updateCartUI();
+      renderAuthHeader();
     });
   </script>
 </body>
