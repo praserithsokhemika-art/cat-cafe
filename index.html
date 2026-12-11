@@ -90,7 +90,7 @@
   <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
       
-      <!-- โลโก้ร้าน -->
+      <!-- โลโก้และชื่อร้าน -->
       <a href="#" class="flex items-center gap-2.5 group">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-latte-500 to-latte-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -109,33 +109,30 @@
           ทั้งหมด
         </button>
         <button type="button" onclick="switchTab('cats')" id="tab-cats" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-latte-600 hover:text-latte-800 transition-all">
-          🐾 น้องแมว & จองคิว
+          🐾 น้องแมวประจำร้าน
         </button>
         <button type="button" onclick="switchTab('drinks')" id="tab-drinks" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-latte-600 hover:text-latte-800 transition-all">
-          🧋 เครื่องดื่ม
+          🧋 เมนูเครื่องดื่ม
         </button>
       </nav>
 
       <!-- ปุ่มใช้งาน: ลงชื่อเข้าใช้ / เข้าสู่ระบบ + หลังบ้าน + ตะกร้า -->
-      <div class="flex items-center gap-2 order-2 lg:order-3">
-        <!-- สถานะผู้ใช้ / ปุ่มลงชื่อเข้าใช้และเข้าสู่ระบบ -->
+      <div class="flex items-center gap-1.5 sm:gap-2 order-2 lg:order-3">
         <div id="auth-area" class="flex items-center gap-1.5">
-          <button type="button" onclick="openAuthModal('register')" class="px-3 py-2 rounded-xl bg-pastelPink-100 hover:bg-pastelPink-200 text-pastelPink-500 border border-pastelPink-200 font-semibold text-xs transition-all">
+          <button type="button" onclick="openAuthModal('register')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-pastelPink-100 hover:bg-pastelPink-200 text-pastelPink-500 border border-pastelPink-200 font-semibold text-xs transition-all">
             ลงชื่อเข้าใช้
           </button>
-          <button type="button" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-semibold text-xs transition-all">
+          <button type="button" onclick="openAuthModal('login')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-semibold text-xs transition-all">
             เข้าสู่ระบบ
           </button>
         </div>
 
-        <!-- ปุ่มเปิดระบบหลังบ้าน -->
-        <button type="button" onclick="openBackofficeModal()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-latte-800 border border-amber-300 font-semibold text-xs transition-all flex items-center gap-1">
+        <button type="button" onclick="openBackofficeModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-latte-800 border border-amber-300 font-semibold text-xs transition-all flex items-center gap-1">
           <span>📋</span>
           <span>หลังบ้าน</span>
         </button>
 
-        <!-- ปุ่มเปิดตะกร้าสินค้า -->
-        <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-1.5 bg-latte-700 hover:bg-latte-800 text-white px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm shadow-md transition-all active:scale-95">
+        <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-1.5 bg-latte-700 hover:bg-latte-800 text-white px-3 sm:px-4 py-2 rounded-xl font-medium text-xs sm:text-sm shadow-md transition-all active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
@@ -161,7 +158,7 @@
           <span class="text-latte-600">ฮีลใจไปกับน้องเหมียว</span>
         </h2>
         <p class="text-latte-600 text-sm sm:text-base leading-relaxed">
-          ทำความรู้จักพนักงานต้อนรับขนปุยทั้ง 6 ตัว จองเวลาเล่นกับน้องแมวตัวที่ชอบ สั่งเครื่องดื่มสูตรพิเศษ และตรวจสอบรายการจอง/รายการซื้อได้ที่เมนู <strong>หลังบ้าน</strong>
+          แวะมาทำความรู้จักกับพนักงานต้อนรับขนปุยทั้ง 6 ตัว จองคิวเล่นกับน้องแมวตัวที่ชอบ สั่งเครื่องดื่มสูตรพิเศษ และตรวจดูรายการจองกับรายการซื้อได้ที่ <strong>หลังบ้าน</strong>
         </p>
         <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
           <a href="#cats-section" onclick="switchTab('all')" class="px-5 py-2.5 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-medium text-sm shadow-md transition-all">
@@ -176,7 +173,6 @@
         </div>
       </div>
 
-      <!-- ภาพประกอบ Hero SVG -->
       <div class="w-52 h-52 sm:w-60 sm:h-60 bg-cream-50 rounded-full border-4 border-cream-300 shadow-inner flex items-center justify-center relative shrink-0">
         <svg viewBox="0 0 200 200" class="w-44 h-44">
           <polygon points="45,85 55,30 90,65" fill="#D4A373"/>
@@ -218,7 +214,7 @@
           <span class="text-xs font-bold uppercase tracking-wider text-pastelPink-500">Our Furry Staff</span>
           <h3 class="text-2xl sm:text-3xl font-bold text-latte-800">🐾 น้องแมวประจำร้าน (6 ตัว)</h3>
         </div>
-        <p class="text-sm text-latte-600">กด <span class="font-semibold text-latte-800">"ดูข้อมูลน้องแมว"</span> เพื่อลูบหัว หรือกด <span class="font-semibold text-pastelPink-500">"จองตัวนี้"</span> เพื่อจองคิวเล่นกับน้อง</p>
+        <p class="text-sm text-latte-600">กด <span class="font-semibold text-latte-800">"ดูข้อมูล"</span> เพื่อลูบหัวน้อง หรือกด <span class="font-semibold text-pastelPink-500">"จองตัวนี้"</span> เพื่อจองคิวเล่นกับน้อง</p>
       </div>
 
       <div id="cats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -320,13 +316,13 @@
       <div>
         <span class="text-xs font-bold text-pastelPink-500 uppercase">Cat Reservation</span>
         <h4 class="text-xl font-bold text-latte-800">📅 จองเวลาเล่นกับน้องแมว</h4>
-        <p class="text-xs text-latte-500 mt-0.5">เลือกน้องแมวที่อยากเจอและรอบเวลา รายการจะถูกส่งไปที่ระบบหลังบ้านอัตโนมัติ</p>
+        <p class="text-xs text-latte-500 mt-0.5">เลือกน้องแมวที่อยากเจอและรอบเวลา รายการจะถูกส่งไปที่หน้าหลังบ้านอัตโนมัติ</p>
       </div>
 
       <form id="booking-form" onsubmit="submitCatBooking(event)" class="space-y-3.5 text-sm">
         <div>
           <label class="block text-xs font-semibold text-latte-700 mb-1">ชื่อผู้จอง</label>
-          <input type="text" id="booking-customer-name" required placeholder="เช่น คุณสมหญิง / ลูกค้าทั่วไป" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+          <input type="text" id="booking-customer-name" required placeholder="เช่น คุณสมหญิง" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
         </div>
 
         <div>
@@ -452,24 +448,23 @@
     <div class="bg-cream-50 w-full max-w-md rounded-3xl border-2 border-cream-300 shadow-2xl p-6 space-y-4 animate-pop relative">
       <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-cream-200 text-latte-700 flex items-center justify-center border border-cream-300">✕</button>
 
-      <!-- แท็บสลับ ลงชื่อเข้าใช้ (สมัครสมาชิก) / เข้าสู่ระบบ -->
       <div class="flex bg-cream-200 p-1 rounded-2xl border border-cream-300 mr-8">
         <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
-          ลงชื่อเข้าใช้ (สมัคร)
+          ลงชื่อเข้าใช้
         </button>
         <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
           เข้าสู่ระบบ
         </button>
       </div>
 
-      <!-- ฟอร์มลงชื่อเข้าใช้ (สมัครสมาชิกใหม่) -->
+      <!-- ฟอร์มลงชื่อเข้าใช้ (ลงทะเบียนใหม่) -->
       <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3.5 text-sm">
         <div>
-          <label class="block text-xs font-semibold text-latte-700 mb-1">ชื่อ-นามสกุล หรือชื่อเล่น</label>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">ชื่อที่แสดง</label>
           <input type="text" id="reg-name" required placeholder="เช่น น้องเหมียวเลิฟเวอร์" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-latte-700 mb-1">อีเมลหรือชื่อผู้ใช้</label>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">ชื่อผู้ใช้หรืออีเมล</label>
           <input type="text" id="reg-username" required placeholder="เช่น catlover@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
         </div>
         <div>
@@ -477,15 +472,15 @@
           <input type="password" id="reg-password" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
         </div>
         <button type="submit" class="w-full py-3 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-sm shadow-md transition-all">
-          ลงชื่อเข้าใช้งานทันที ✨
+          ยืนยันลงชื่อเข้าใช้ ✨
         </button>
       </form>
 
       <!-- ฟอร์มเข้าสู่ระบบ -->
       <form id="login-form" onsubmit="handleLogin(event)" class="hidden space-y-3.5 text-sm">
         <div>
-          <label class="block text-xs font-semibold text-latte-700 mb-1">อีเมลหรือชื่อผู้ใช้</label>
-          <input type="text" id="login-username" required placeholder="กรอกอีเมลหรือชื่อผู้ใช้" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
+          <label class="block text-xs font-semibold text-latte-700 mb-1">ชื่อผู้ใช้หรืออีเมล</label>
+          <input type="text" id="login-username" required placeholder="กรอกชื่อผู้ใช้หรืออีเมล" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
         </div>
         <div>
           <label class="block text-xs font-semibold text-latte-700 mb-1">รหัสผ่าน</label>
@@ -502,11 +497,10 @@
   <div id="backoffice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-latte-800/60 backdrop-blur-sm">
     <div class="bg-cream-50 w-full max-w-4xl max-h-[90vh] rounded-3xl border-2 border-cream-300 shadow-2xl flex flex-col overflow-hidden animate-pop">
       
-      <!-- ส่วนหัวหลังบ้าน -->
       <div class="p-5 bg-white border-b border-cream-300 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Back Office Dashboard</span>
-          <h4 class="text-xl font-bold text-latte-800">📋 หลังบ้าน — เช็กการจองแมว & รายการซื้อเครื่องดื่ม</h4>
+          <h4 class="text-xl font-bold text-latte-800">📋 หลังบ้าน — ดูการจองแมว & รายการซื้อเครื่องดื่ม</h4>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="clearBackofficeLogs()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-semibold transition-all">
@@ -518,7 +512,6 @@
         </div>
       </div>
 
-      <!-- การ์ดสรุปยอด -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 sm:px-6 bg-cream-100 border-b border-cream-300">
         <div class="bg-white rounded-2xl p-3.5 border border-cream-200">
           <p class="text-xs text-latte-500">การจองน้องแมวทั้งหมด</p>
@@ -534,7 +527,6 @@
         </div>
       </div>
 
-      <!-- แท็บสลับดูข้อมูลในหลังบ้าน -->
       <div class="px-4 sm:px-6 pt-3 bg-cream-50 flex flex-wrap gap-2 border-b border-cream-200">
         <button type="button" id="bo-tab-bookings" onclick="switchBackofficeTab('bookings')" class="px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold transition-all">
           🐾 รายการจองน้องแมว
@@ -543,11 +535,10 @@
           🧋 รายการซื้อเครื่องดื่ม
         </button>
         <button type="button" id="bo-tab-users" onclick="switchBackofficeTab('users')" class="px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold transition-all">
-          👤 รายชื่อสมาชิกที่ลงชื่อเข้าใช้
+          👤 รายชื่อสมาชิก
         </button>
       </div>
 
-      <!-- พื้นที่แสดงตาราง/รายการ -->
       <div id="backoffice-content" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3"></div>
     </div>
   </div>
@@ -919,7 +910,7 @@
 
     function updateAffectionUI(level) {
       const capped = Math.min(5, level);
-      document.getElementById('modal-cat-affection-text').textContent = `${capped} / 5 ${level > 5 ? '(超ฟิน!)' : ''}`;
+      document.getElementById('modal-cat-affection-text').textContent = `${capped} / 5`;
       document.getElementById('modal-cat-affection-bar').style.width = `${(capped / 5) * 100}%`;
     }
 
@@ -1192,10 +1183,10 @@
         `;
       } else {
         authArea.innerHTML = `
-          <button type="button" onclick="openAuthModal('register')" class="px-3 py-2 rounded-xl bg-pastelPink-100 hover:bg-pastelPink-200 text-pastelPink-500 border border-pastelPink-200 font-semibold text-xs transition-all">
+          <button type="button" onclick="openAuthModal('register')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-pastelPink-100 hover:bg-pastelPink-200 text-pastelPink-500 border border-pastelPink-200 font-semibold text-xs transition-all">
             ลงชื่อเข้าใช้
           </button>
-          <button type="button" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-semibold text-xs transition-all">
+          <button type="button" onclick="openAuthModal('login')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-semibold text-xs transition-all">
             เข้าสู่ระบบ
           </button>
         `;
@@ -1246,7 +1237,7 @@
       const users = loadJson(STORAGE_KEYS.users, []);
       const existing = users.find(u => u.username.toLowerCase() === username.toLowerCase());
       if (existing) {
-        showToast('อีเมลหรือชื่อผู้ใช้นี้ถูกใช้งานแล้ว ลองเข้าสู่ระบบได้เลย');
+        showToast('บัญชีนี้ถูกใช้งานแล้ว ลองกดเข้าสู่ระบบได้เลย');
         switchAuthMode('login');
         return;
       }
@@ -1338,14 +1329,14 @@
       if (tab === 'bookings') {
         const bookings = loadJson(STORAGE_KEYS.bookings, []);
         if (bookings.length === 0) {
-          content.innerHTML = `<div class="text-center py-12 text-latte-500 text-sm">ยังไม่มีรายการจองน้องแมวในระบบหลังบ้าน</div>`;
+          content.innerHTML = `<div class="text-center py-12 text-latte-500 text-sm">ยังไม่มีรายการจองน้องแมวในหลังบ้าน</div>`;
           return;
         }
         content.innerHTML = bookings.map((b, i) => `
           <div class="bg-white rounded-2xl p-4 border border-cream-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-pastelPink-100 text-pastelPink-500 text-xs font-bold">🐾 แมว: ${b.catName}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-pastelPink-100 text-pastelPink-500 text-xs font-bold">🐾 แมวที่จอง: ${b.catName}</span>
                 <span class="text-xs font-bold text-latte-800">ผู้จอง: ${b.customerName}</span>
                 <span class="text-[11px] text-latte-400">#${b.id}</span>
               </div>
@@ -1356,7 +1347,7 @@
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="toggleBookingStatus(${i})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${b.status === 'ยืนยันแล้ว' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">
-                ${b.status} (คลิกเปลี่ยน)
+                ${b.status}
               </button>
             </div>
           </div>
@@ -1364,7 +1355,7 @@
       } else if (tab === 'orders') {
         const orders = loadJson(STORAGE_KEYS.orders, []);
         if (orders.length === 0) {
-          content.innerHTML = `<div class="text-center py-12 text-latte-500 text-sm">ยังไม่มีรายการซื้อเครื่องดื่มในระบบหลังบ้าน</div>`;
+          content.innerHTML = `<div class="text-center py-12 text-latte-500 text-sm">ยังไม่มีรายการซื้อเครื่องดื่มในหลังบ้าน</div>`;
           return;
         }
         content.innerHTML = orders.map(o => `
@@ -1372,8 +1363,8 @@
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-200 pb-2">
               <div class="flex items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-latte-700 text-white text-xs font-bold">คิว ${o.queue}</span>
-                <span class="text-xs font-semibold text-latte-800">ผู้สั่ง: ${o.buyerName}</span>
-                <span class="text-xs text-pastelPink-500">• น้องแมวขอบคุณ: ${o.catName}</span>
+                <span class="text-xs font-semibold text-latte-800">ผู้ซื้อ: ${o.buyerName}</span>
+                <span class="text-xs text-pastelPink-500">• แมวที่ขอบคุณ: ${o.catName}</span>
               </div>
               <span class="text-xs text-latte-400">${o.createdAt}</span>
             </div>
@@ -1403,7 +1394,7 @@
               <p class="font-bold text-sm text-latte-800">👤 ${u.name}</p>
               <p class="text-latte-600 mt-0.5">บัญชี: ${u.username}</p>
             </div>
-            <span class="text-latte-400">สมัครเมื่อ: ${u.registeredAt}</span>
+            <span class="text-latte-400">ลงชื่อเมื่อ: ${u.registeredAt}</span>
           </div>
         `).join('');
       }
