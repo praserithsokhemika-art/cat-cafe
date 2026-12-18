@@ -87,12 +87,12 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-pastelPink-200 selection:text-latte-800">
 
   <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
-  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300 shadow-sm">
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
       
       <!-- โลโก้และชื่อร้าน -->
       <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-latte-500 to-latte-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-latte-500 to-latte-700 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
             <path d="M12 10c-2.5 0-4.5 2-4.5 4.5 0 1.8 1.2 3.5 3 3.5.7 0 1.1-.3 1.5-.3s.8.3 1.5.3c1.8 0 3-1.7 3-3.5 0-2.5-2-4.5-4.5-4.5zm-5.5-1.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm11 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-8-2.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm5 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
           </svg>
@@ -105,7 +105,7 @@
 
       <!-- แถบสลับโหมด -->
       <nav class="flex items-center bg-cream-200 p-1 rounded-2xl border border-cream-300 order-3 lg:order-2 w-full lg:w-auto justify-center">
-        <button type="button" onclick="switchTab('all')" id="tab-all" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-latte-800 shadow-sm">
+        <button type="button" onclick="switchTab('all')" id="tab-all" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-latte-800 shadow-2xs">
           ทั้งหมด
         </button>
         <button type="button" onclick="switchTab('cats')" id="tab-cats" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-latte-600 hover:text-latte-800 transition-all">
@@ -132,7 +132,7 @@
           <span>หลังบ้าน</span>
         </button>
 
-        <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-1.5 bg-latte-700 hover:bg-latte-800 text-white px-3 sm:px-4 py-2 rounded-xl font-medium text-xs sm:text-sm shadow-md transition-all active:scale-95">
+        <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-1.5 bg-latte-700 hover:bg-latte-800 text-white px-3 sm:px-4 py-2 rounded-xl font-medium text-xs sm:text-sm shadow-sm transition-all active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
@@ -147,57 +147,42 @@
   </header>
 
   <!-- ==================== HERO BANNER ==================== -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-cream-200/70 to-cream-100 border-b border-cream-300/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 flex flex-col md:flex-row items-center justify-between gap-8">
-      <div class="text-center md:text-left max-w-xl space-y-3.5">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelPink-100 text-pastelPink-500 text-xs font-semibold border border-pastelPink-200">
-          ✨ ยินดีต้อนรับสู่โลกของคนรักแมวและกาแฟหอมกรุ่น
+  <section class="relative overflow-hidden bg-gradient-to-br from-cream-200/80 via-cream-100 to-pastelPink-100/50 border-b border-cream-300/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="text-center md:text-left max-w-xl space-y-4">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-pastelPink-500 text-xs font-semibold border border-pastelPink-200 shadow-2xs">
+          ✨ คาเฟ่แมวบรรยากาศอบอุ่น & เครื่องดื่มโฮมเมด
         </span>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-latte-800 leading-tight">
           จิบเครื่องดื่มแก้วโปรด <br>
           <span class="text-latte-600">ฮีลใจไปกับน้องเหมียว</span>
         </h2>
         <p class="text-latte-600 text-sm sm:text-base leading-relaxed">
-          แวะมาทำความรู้จักกับพนักงานต้อนรับขนปุยทั้ง 6 ตัว จองคิวเล่นกับน้องแมวตัวที่ชอบ สั่งเครื่องดื่มสูตรพิเศษ และตรวจดูรายการจองกับรายการซื้อได้ที่ <strong>หลังบ้าน</strong>
+          ทำความรู้จักพนักงานต้อนรับขนฟูทั้ง 6 ตัว จองคิวเล่นกับน้องแมวตัวที่ชอบ สั่งเครื่องดื่มสูตรพิเศษที่เลือกระดับความหวานได้ และตรวจเช็กข้อมูลการจองกับรายการซื้อได้ที่ <strong>หลังบ้าน</strong>
         </p>
         <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-          <a href="#cats-section" onclick="switchTab('all')" class="px-5 py-2.5 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-medium text-sm shadow-md transition-all">
+          <a href="#cats-section" onclick="switchTab('all')" class="px-5 py-2.5 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-medium text-sm shadow-sm transition-all">
             เล่นกับน้องแมว 🐾
           </a>
-          <button type="button" onclick="openBookingModal()" class="px-5 py-2.5 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-medium text-sm shadow-md transition-all">
+          <button type="button" onclick="openBookingModal()" class="px-5 py-2.5 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-medium text-sm shadow-sm transition-all">
             จองคิวน้องแมว 📅
           </button>
-          <a href="#drinks-section" onclick="switchTab('all')" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-medium text-sm shadow-sm transition-all">
+          <a href="#drinks-section" onclick="switchTab('all')" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-cream-200 text-latte-800 border border-cream-300 font-medium text-sm shadow-2xs transition-all">
             ดูเมนูเครื่องดื่ม ☕
           </a>
         </div>
       </div>
 
-      <div class="w-52 h-52 sm:w-60 sm:h-60 bg-cream-50 rounded-full border-4 border-cream-300 shadow-inner flex items-center justify-center relative shrink-0">
-        <svg viewBox="0 0 200 200" class="w-44 h-44">
-          <polygon points="45,85 55,30 90,65" fill="#D4A373"/>
-          <polygon points="53,78 58,42 82,65" fill="#FFCCD5"/>
-          <polygon points="155,85 145,30 110,65" fill="#D4A373"/>
-          <polygon points="147,78 142,42 118,65" fill="#FFCCD5"/>
-          <ellipse cx="100" cy="105" rx="62" ry="52" fill="#E6CCB2"/>
-          <path d="M90,58 L90,72 M100,55 L100,74 M110,58 L110,72" stroke="#B08968" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="76" cy="100" r="8" fill="#4A3525"/>
-          <circle cx="73" cy="97" r="2.5" fill="#FFFFFF"/>
-          <circle cx="124" cy="100" r="8" fill="#4A3525"/>
-          <circle cx="121" cy="97" r="2.5" fill="#FFFFFF"/>
-          <ellipse cx="62" cy="112" rx="8" ry="5" fill="#FFCCD5" opacity="0.8"/>
-          <ellipse cx="138" cy="112" rx="8" ry="5" fill="#FFCCD5" opacity="0.8"/>
-          <polygon points="95,110 105,110 100,116" fill="#FF758F"/>
-          <path d="M100,116 Q92,124 86,118 M100,116 Q108,124 114,118" fill="none" stroke="#5C3D28" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="35" y1="102" x2="55" y2="105" stroke="#9C6644" stroke-width="2" stroke-linecap="round"/>
-          <line x1="35" y1="112" x2="55" y2="112" stroke="#9C6644" stroke-width="2" stroke-linecap="round"/>
-          <line x1="165" y1="102" x2="145" y2="105" stroke="#9C6644" stroke-width="2" stroke-linecap="round"/>
-          <line x1="165" y1="112" x2="145" y2="112" stroke="#9C6644" stroke-width="2" stroke-linecap="round"/>
-          <rect x="75" y="135" width="50" height="45" rx="8" fill="#FFFFFF" stroke="#B08968" stroke-width="3"/>
-          <path d="M125,145 C138,145 138,168 125,168" fill="none" stroke="#B08968" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="100" cy="157" r="8" fill="#FFCCD5"/>
-        </svg>
-        <div class="absolute -bottom-2 bg-white px-4 py-1 rounded-full border border-cream-300 shadow-sm text-xs font-semibold text-latte-700">
+      <!-- รูปแมวบรรยากาศคาเฟ่ -->
+      <div class="relative shrink-0">
+        <div class="w-60 h-60 sm:w-72 sm:h-72 rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-white">
+          <img
+            src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80"
+            alt="น้องแมวน่ารักในคาเฟ่"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          >
+        </div>
+        <div class="mt-3 md:mt-0 md:absolute md:-bottom-3 md:left-1/2 md:-translate-x-1/2 bg-white px-4 py-1.5 rounded-full border border-cream-300 shadow-sm text-xs font-semibold text-latte-700 whitespace-nowrap text-center">
           เปิดบริการทุกวัน 10:00 - 20:00 น.
         </div>
       </div>
@@ -250,15 +235,17 @@
   </footer>
 
   <!-- ==================== MODAL 1: ข้อมูลน้องแมว ==================== -->
-  <div id="cat-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/50 backdrop-blur-sm">
+  <div id="cat-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/55 backdrop-blur-xs">
     <div id="cat-modal-content" class="relative bg-cream-50 w-full max-w-md rounded-3xl border-2 border-cream-300 shadow-2xl overflow-hidden animate-pop">
-      <button type="button" onclick="closeCatModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-latte-700 flex items-center justify-center shadow-sm border border-cream-300">
+      <button type="button" onclick="closeCatModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-latte-700 flex items-center justify-center shadow-sm border border-cream-300">
         ✕
       </button>
 
-      <div id="modal-cat-banner" class="pt-8 pb-6 px-6 text-center relative">
-        <div id="modal-cat-avatar" class="w-32 h-32 mx-auto bg-white rounded-full p-2 shadow-md border-2 border-cream-300 flex items-center justify-center"></div>
-        <span id="modal-cat-breed" class="inline-block mt-3 px-3 py-1 rounded-full bg-white/80 text-latte-700 text-xs font-semibold border border-cream-300">สายพันธุ์</span>
+      <div id="modal-cat-banner" class="pt-7 pb-5 px-6 text-center relative">
+        <div class="w-36 h-36 mx-auto rounded-2xl overflow-hidden bg-white shadow-md border-2 border-white">
+          <img id="modal-cat-avatar" src="" alt="" class="w-full h-full object-cover">
+        </div>
+        <span id="modal-cat-breed" class="inline-block mt-3 px-3 py-1 rounded-full bg-white/90 text-latte-700 text-xs font-semibold border border-cream-300">สายพันธุ์</span>
         <h4 id="modal-cat-name" class="text-2xl font-bold text-latte-800 mt-1">ชื่อน้องแมว</h4>
       </div>
 
@@ -294,13 +281,13 @@
         </div>
 
         <div class="grid grid-cols-3 gap-2 pt-1">
-          <button type="button" onclick="interactWithCat('pet')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95">
+          <button type="button" onclick="interactWithCat('pet')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all active:scale-95">
             <span>🤚</span> ลูบหัว
           </button>
-          <button type="button" onclick="interactWithCat('treat')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-latte-600 hover:bg-latte-700 text-white font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95">
+          <button type="button" onclick="interactWithCat('treat')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-latte-600 hover:bg-latte-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all active:scale-95">
             <span>🐟</span> ให้อาหาร
           </button>
-          <button type="button" onclick="bookCurrentModalCat()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95">
+          <button type="button" onclick="bookCurrentModalCat()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all active:scale-95">
             <span>📅</span> จองตัวนี้
           </button>
         </div>
@@ -309,7 +296,7 @@
   </div>
 
   <!-- ==================== MODAL 2: จองคิวเล่นกับน้องแมว ==================== -->
-  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/50 backdrop-blur-sm">
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/50 backdrop-blur-xs">
     <div class="bg-cream-50 w-full max-w-md rounded-3xl border-2 border-cream-300 shadow-2xl p-6 space-y-4 animate-pop relative">
       <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-cream-200 text-latte-700 flex items-center justify-center border border-cream-300">✕</button>
 
@@ -362,7 +349,7 @@
           <input type="text" id="booking-note" placeholder="เช่น อยากได้มุมหน้าต่าง หรือเตรียมขนมแมวเลียเพิ่ม" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-md transition-all">
+        <button type="submit" class="w-full py-3 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-sm transition-all">
           ยืนยันการจองน้องแมว 🐾
         </button>
       </form>
@@ -399,7 +386,7 @@
           </div>
         </div>
 
-        <button type="button" id="checkout-btn" onclick="confirmOrder()" disabled class="w-full py-3.5 rounded-2xl bg-latte-700 hover:bg-latte-800 disabled:bg-cream-300 disabled:text-latte-500 disabled:cursor-not-allowed text-white font-semibold text-base shadow-md transition-all">
+        <button type="button" id="checkout-btn" onclick="confirmOrder()" disabled class="w-full py-3.5 rounded-2xl bg-latte-700 hover:bg-latte-800 disabled:bg-cream-300 disabled:text-latte-500 disabled:cursor-not-allowed text-white font-semibold text-base shadow-sm transition-all">
           ยืนยันการสั่งซื้อ ✨
         </button>
       </div>
@@ -407,7 +394,7 @@
   </div>
 
   <!-- ==================== MODAL 4: ใบเสร็จสรุปออเดอร์ ==================== -->
-  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/60 backdrop-blur-sm">
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/60 backdrop-blur-xs">
     <div class="bg-white w-full max-w-sm rounded-3xl border-2 border-cream-300 shadow-2xl p-6 text-center space-y-5 animate-pop relative overflow-hidden">
       <div class="w-16 h-16 mx-auto bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl shadow-inner">
         🎉
@@ -433,18 +420,18 @@
       </div>
 
       <div class="bg-pastelPink-100 rounded-2xl p-3 border border-pastelPink-200 flex items-center gap-3 text-left">
-        <div id="receipt-cat-icon" class="w-12 h-12 bg-white rounded-full shrink-0 flex items-center justify-center border border-pastelPink-200"></div>
+        <img id="receipt-cat-icon" src="" alt="" class="w-12 h-12 rounded-full object-cover shrink-0 border border-pastelPink-200 bg-white">
         <p id="receipt-cat-thanks" class="text-xs text-latte-800 leading-relaxed font-medium"></p>
       </div>
 
-      <button type="button" onclick="closeReceiptModal()" class="w-full py-3 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-md transition-all">
+      <button type="button" onclick="closeReceiptModal()" class="w-full py-3 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-sm transition-all">
         ตกลง / สั่งเพิ่มอีก
       </button>
     </div>
   </div>
 
   <!-- ==================== MODAL 5: ลงชื่อเข้าใช้ & เข้าสู่ระบบ ==================== -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/50 backdrop-blur-sm">
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/50 backdrop-blur-xs">
     <div class="bg-cream-50 w-full max-w-md rounded-3xl border-2 border-cream-300 shadow-2xl p-6 space-y-4 animate-pop relative">
       <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-cream-200 text-latte-700 flex items-center justify-center border border-cream-300">✕</button>
 
@@ -475,7 +462,7 @@
           <label class="block text-xs font-semibold text-latte-700 mb-1">รหัสผ่าน</label>
           <input type="password" id="reg-password" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
         </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-sm shadow-md transition-all">
+        <button type="submit" class="w-full py-3 rounded-2xl bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-sm shadow-sm transition-all">
           ยืนยันลงชื่อเข้าใช้ ✨
         </button>
       </form>
@@ -490,7 +477,7 @@
           <label class="block text-xs font-semibold text-latte-700 mb-1">รหัสผ่าน</label>
           <input type="password" id="login-password" required placeholder="กรอกรหัสผ่าน" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-latte-600">
         </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-md transition-all">
+        <button type="submit" class="w-full py-3 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-sm transition-all">
           เข้าสู่ระบบ 🐾
         </button>
       </form>
@@ -498,7 +485,7 @@
   </div>
 
   <!-- ==================== MODAL 6: ระบบหลังบ้าน (Back Office) ==================== -->
-  <div id="backoffice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-latte-800/60 backdrop-blur-sm">
+  <div id="backoffice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-latte-800/60 backdrop-blur-xs">
     <div class="bg-cream-50 w-full max-w-4xl max-h-[90vh] rounded-3xl border-2 border-cream-300 shadow-2xl flex flex-col overflow-hidden animate-pop">
       
       <div class="p-5 bg-white border-b border-cream-300 flex flex-wrap items-center justify-between gap-3">
@@ -566,6 +553,7 @@
         food: 'ขนมแมวเลียรสปลาทูน่า & แซลมอน',
         affection: 5,
         bgColor: 'bg-orange-100/70',
+        image: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=80',
         petReactions: [
           'เมี๊ยววว~ ฟินจังเลย ลูบตรงคางให้อีกหน่อยสิงับ 🧡',
           'ครืดดด... ครืดดด... (เสียงกรนเบาๆ อย่างมีความสุข) 😴',
@@ -575,8 +563,7 @@
           'งั่มๆๆ! ขนมแมวเลียอร่อยที่สุดในโลกเลย เมี๊ยว! 🐟',
           'ตาเป็นประกาย ✨ ขอบคุณสำหรับของอร่อยนะทาส!',
           'เลียปากแผล็บๆ ขออีกซองได้มั้ยงับ 🥺'
-        ],
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><path d="M25,52 Q28,32 48,40" fill="#E07A3F"/><path d="M95,52 Q92,32 72,40" fill="#E07A3F"/><circle cx="60" cy="66" r="38" fill="#F4A261"/><path d="M54,30 L54,40 M60,28 L60,42 M66,30 L66,40" stroke="#D96B27" stroke-width="3" stroke-linecap="round"/><circle cx="45" cy="64" r="6.5" fill="#3D2B1F"/><circle cx="43" cy="62" r="2" fill="#FFF"/><circle cx="75" cy="64" r="6.5" fill="#3D2B1F"/><circle cx="73" cy="62" r="2" fill="#FFF"/><ellipse cx="36" cy="73" rx="5" ry="3" fill="#FF9AA2" opacity="0.7"/><ellipse cx="84" cy="73" rx="5" ry="3" fill="#FF9AA2" opacity="0.7"/><polygon points="57,72 63,72 60,76" fill="#FF758F"/><path d="M60,76 Q54,82 50,78 M60,76 Q66,82 70,78" fill="none" stroke="#5C3D28" stroke-width="2" stroke-linecap="round"/></svg>`
+        ]
       },
       {
         id: 'oliang',
@@ -586,6 +573,7 @@
         food: 'อกไก่ต้มฉีกฝอย',
         affection: 4,
         bgColor: 'bg-slate-200/70',
+        image: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=600&q=80',
         petReactions: [
           'หง่าว... (ยอมให้ลูบแก้มยุ้ยๆ 5 วินาทีนะ) 🖤',
           'ครืดดด... จริงๆ เราก็ชอบให้ลูบหัวนะ อย่าบอกใครล่ะ',
@@ -595,8 +583,7 @@
           'โอ้โห อกไก่ต้ม! นายท่านพอใจสิ่งนี้มาก 🍗',
           'งั่มๆ อร่อยสมฐานะแมวอ้วนประจำร้าน!',
           'เอาใจไปเลย 10 ดวง เมี๊ยว~'
-        ],
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="26,52 32,22 52,40" fill="#4A4E69"/><polygon points="94,52 88,22 68,40" fill="#4A4E69"/><ellipse cx="60" cy="68" rx="41" ry="36" fill="#5C627D"/><circle cx="44" cy="64" r="6.5" fill="#F4A261"/><circle cx="44" cy="64" r="3" fill="#222"/><circle cx="42" cy="62" r="1.5" fill="#FFF"/><circle cx="76" cy="64" r="6.5" fill="#F4A261"/><circle cx="76" cy="64" r="3" fill="#222"/><circle cx="74" cy="62" r="1.5" fill="#FFF"/><polygon points="57,72 63,72 60,76" fill="#3D3447"/><path d="M60,76 Q54,81 50,78 M60,76 Q66,81 70,78" fill="none" stroke="#22223B" stroke-width="2" stroke-linecap="round"/></svg>`
+        ]
       },
       {
         id: 'mochi',
@@ -606,6 +593,7 @@
         food: 'ปลาดิบฟรีซดรายกรุบกรอบ',
         affection: 5,
         bgColor: 'bg-pink-100/70',
+        image: 'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=600&q=80',
         petReactions: [
           'เมี๊ยวๆ! เล่นกันๆ วิ่งไล่จับกันมั้ยงับ! 🐾',
           'ดีใจจนหางส่ายดุ๊กดิ๊กเลย 💖',
@@ -615,8 +603,7 @@
           'กร้วมๆๆ! ฟรีซดรายกรอบอร่อยสุดยอด! ✨',
           'กระโดดสองขาดีใจ! ขอบคุณนะงับ เมี๊ยว!',
           'ขออีกชิ้นได้มั้ย สัญญาว่าจะไม่ซน (5 นาที) 😸'
-        ],
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="28,52 34,20 54,40" fill="#F2E9E4"/><polygon points="33,48 36,27 49,40" fill="#FFCCD5"/><polygon points="92,52 86,20 66,40" fill="#D4A373"/><polygon points="87,48 84,27 71,40" fill="#FFCCD5"/><circle cx="60" cy="66" r="37" fill="#FFF8F0"/><circle cx="76" cy="60" r="14" fill="#E6CCB2"/><circle cx="45" cy="64" r="6" fill="#4A3525"/><circle cx="43" cy="62" r="2" fill="#FFF"/><circle cx="75" cy="64" r="6" fill="#4A3525"/><circle cx="73" cy="62" r="2" fill="#FFF"/><ellipse cx="36" cy="73" rx="5" ry="3" fill="#FFCCD5"/><ellipse cx="84" cy="73" rx="5" ry="3" fill="#FFCCD5"/><polygon points="57,72 63,72 60,76" fill="#FF758F"/><path d="M60,76 Q54,82 50,78 M60,76 Q66,82 70,78" fill="none" stroke="#5C3D28" stroke-width="2" stroke-linecap="round"/></svg>`
+        ]
       },
       {
         id: 'kathi',
@@ -626,6 +613,7 @@
         food: 'กุ้งต้มสุกตัวโตๆ',
         affection: 5,
         bgColor: 'bg-sky-100/60',
+        image: 'https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=600&q=80',
         petReactions: [
           'เมี๊ยว~ มือเบามากเลยค่ะ น้องกะทิชอบจัง 🤍',
           'ขออนุญาตปีนขึ้นไปนั่งตักนะคะ ครืดดด...',
@@ -635,8 +623,7 @@
           'ว้าว กุ้งต้มของโปรด! อร่อยละมุนลิ้นมากค่ะ 🦐',
           'ขอบคุณนะคะ ขอให้วันนี้เป็นวันที่สดใสเหมือนขนของหนูนะ!',
           'งั่มๆ มีความสุขที่สุดเลย เมี๊ยว~'
-        ],
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="28,52 34,20 54,40" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/><polygon points="33,48 36,27 49,40" fill="#FFCCD5"/><polygon points="92,52 86,20 66,40" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/><polygon points="87,48 84,27 71,40" fill="#FFCCD5"/><circle cx="60" cy="66" r="37" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/><circle cx="45" cy="64" r="6" fill="#38BDF8"/><circle cx="45" cy="64" r="2.5" fill="#1E293B"/><circle cx="43" cy="62" r="1.5" fill="#FFF"/><circle cx="75" cy="64" r="6" fill="#FBBF24"/><circle cx="75" cy="64" r="2.5" fill="#1E293B"/><circle cx="73" cy="62" r="1.5" fill="#FFF"/><ellipse cx="36" cy="73" rx="5" ry="3" fill="#FFCCD5" opacity="0.8"/><ellipse cx="84" cy="73" rx="5" ry="3" fill="#FFCCD5" opacity="0.8"/><polygon points="57,72 63,72 60,76" fill="#FF8FA3"/><path d="M60,76 Q54,82 50,78 M60,76 Q66,82 70,78" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>`
+        ]
       },
       {
         id: 'caramel',
@@ -646,6 +633,7 @@
         food: 'ปลาทูนึ่งหอมๆ',
         affection: 4,
         bgColor: 'bg-amber-100/70',
+        image: 'https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=600&q=80',
         petReactions: [
           'อ๊าาา ตรงหลังหูนั่นแหละ จุดฟินเลย เมี๊ยว! 🤎',
           'เอียงหัวซบมือเบาๆ อย่างออดอ้อน',
@@ -655,8 +643,7 @@
           'กลิ่นปลาทูหอมเตะจมูก! งั่มๆๆ อร่อยมาก! 🐟',
           'ขอบคุณสำหรับขนมนะ เดี๋ยวจะโชว์ท่าขอมือให้ดู!',
           'แผล็บๆ อิ่มแปล้เลยงับ 😸'
-        ],
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="28,52 34,20 54,40" fill="#B08968"/><polygon points="92,52 86,20 66,40" fill="#B08968"/><circle cx="60" cy="66" r="37" fill="#DDB892"/><path d="M48,42 L53,35 L60,41 L67,35 L72,42" fill="none" stroke="#7F5539" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26,64 L35,66 M26,71 L35,71 M94,64 L85,66 M94,71 L85,71" stroke="#7F5539" stroke-width="2.5" stroke-linecap="round"/><circle cx="45" cy="64" r="6" fill="#4A3525"/><circle cx="43" cy="62" r="2" fill="#FFF"/><circle cx="75" cy="64" r="6" fill="#4A3525"/><circle cx="73" cy="62" r="2" fill="#FFF"/><polygon points="57,72 63,72 60,76" fill="#B56576"/><path d="M60,76 Q54,82 50,78 M60,76 Q66,82 70,78" fill="none" stroke="#5C3D28" stroke-width="2" stroke-linecap="round"/></svg>`
+        ]
       },
       {
         id: 'matcha',
@@ -666,6 +653,7 @@
         food: 'ซุปครีมไก่และฟักทอง',
         affection: 5,
         bgColor: 'bg-emerald-100/60',
+        image: 'https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=600&q=80',
         petReactions: [
           'เมี๊ยวว~ ตัวเหลวเป็นก้อนโมจิแล้วงับ 🩵',
           'กอดนุ่มๆ แบบนี้ชอบที่สุดเลย ครืดดด...',
@@ -675,8 +663,7 @@
           'ซุปครีมละมุนมากเลยงับ อร่อยจนขนฟู! 🥣',
           'ขอบคุณนะงับ มามะ กอดทีนึงเป็นการตอบแทน!',
           'งั่มๆ มีความสุขจังเลย เมี๊ยว~'
-        ],
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="26,52 32,20 53,40" fill="#6F4E37"/><polygon points="94,52 88,20 67,40" fill="#6F4E37"/><circle cx="60" cy="67" r="39" fill="#FAF0E6"/><ellipse cx="60" cy="68" rx="26" ry="22" fill="#D5BDAF" opacity="0.6"/><circle cx="45" cy="64" r="6.5" fill="#0EA5E9"/><circle cx="45" cy="64" r="2.8" fill="#1E293B"/><circle cx="43" cy="62" r="1.8" fill="#FFF"/><circle cx="75" cy="64" r="6.5" fill="#0EA5E9"/><circle cx="75" cy="64" r="2.8" fill="#1E293B"/><circle cx="73" cy="62" r="1.8" fill="#FFF"/><ellipse cx="35" cy="73" rx="5" ry="3" fill="#FFCCD5" opacity="0.8"/><ellipse cx="85" cy="73" rx="5" ry="3" fill="#FFCCD5" opacity="0.8"/><polygon points="57,72 63,72 60,76" fill="#FF8FA3"/><path d="M60,76 Q54,82 50,78 M60,76 Q66,82 70,78" fill="none" stroke="#5C3D28" stroke-width="2" stroke-linecap="round"/></svg>`
+        ]
       }
     ];
 
@@ -760,21 +747,25 @@
     function renderCats() {
       const grid = document.getElementById('cats-grid');
       grid.innerHTML = catsData.map(cat => `
-        <div class="bg-white rounded-3xl border border-cream-300 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group">
+        <div class="bg-white rounded-3xl border border-cream-300 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="${cat.bgColor} pt-6 pb-4 px-6 flex flex-col items-center relative">
-              <div class="w-28 h-28 bg-white rounded-full p-2 shadow-sm border border-cream-300 group-hover:scale-105 transition-transform duration-300">
-                ${cat.svg}
+            <div class="${cat.bgColor} p-3 relative">
+              <div class="w-full h-48 rounded-2xl overflow-hidden bg-white shadow-2xs">
+                <img
+                  src="${cat.image}"
+                  alt="${cat.name}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                >
               </div>
-              <span class="mt-3 px-3 py-0.5 rounded-full bg-white/90 text-latte-700 text-xs font-medium border border-cream-200">
+              <span class="mt-3 inline-block px-3 py-0.5 rounded-full bg-white/95 text-latte-700 text-xs font-medium border border-cream-200">
                 ${cat.breed.split(' ')[0]}
               </span>
             </div>
 
-            <div class="p-5 pb-3 text-center">
+            <div class="p-5 pb-3">
               <h4 class="text-xl font-bold text-latte-800">${cat.name}</h4>
               <p class="text-xs text-latte-500 mt-0.5">${cat.breed}</p>
-              <p class="text-sm text-latte-600 mt-3 line-clamp-2 leading-relaxed">"${cat.personality}"</p>
+              <p class="text-sm text-latte-600 mt-2.5 line-clamp-2 leading-relaxed">"${cat.personality}"</p>
             </div>
           </div>
 
@@ -801,7 +792,7 @@
       grid.innerHTML = drinksData.map(drink => {
         selectedSweetness[drink.id] = sweetnessOptions[0].label;
         return `
-          <div class="bg-white rounded-3xl border border-cream-300 shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+          <div class="bg-white rounded-3xl border border-cream-300 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
             <div>
               <div class="flex items-start justify-between gap-3">
                 <div class="w-14 h-14 ${drink.color} rounded-2xl flex items-center justify-center text-3xl shrink-0 border border-cream-200">
@@ -824,7 +815,7 @@
                 <label class="block text-xs font-semibold text-latte-700 mb-1.5">เลือกระดับความหวาน:</label>
                 <div class="grid grid-cols-3 gap-1.5 bg-cream-100 p-1 rounded-xl border border-cream-200">
                   ${sweetnessOptions.map((opt, idx) => `
-                    <button type="button" id="sweet-btn-${drink.id}-${idx}" onclick="selectSweetness('${drink.id}', '${opt.label}')" class="sweet-btn-${drink.id} py-1.5 px-2 rounded-lg text-xs font-medium transition-all ${idx === 0 ? 'bg-latte-700 text-white shadow-xs' : 'bg-transparent text-latte-700 hover:bg-white/70'}">
+                    <button type="button" id="sweet-btn-${drink.id}-${idx}" onclick="selectSweetness('${drink.id}', '${opt.label}')" class="sweet-btn-${drink.id} py-1.5 px-2 rounded-lg text-xs font-medium transition-all ${idx === 0 ? 'bg-latte-700 text-white shadow-2xs' : 'bg-transparent text-latte-700 hover:bg-white/70'}">
                       ${opt.short}
                     </button>
                   `).join('')}
@@ -832,7 +823,7 @@
               </div>
             </div>
 
-            <button type="button" onclick="addToCart('${drink.id}')" class="w-full py-2.5 px-4 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 active:scale-95">
+            <button type="button" onclick="addToCart('${drink.id}')" class="w-full py-2.5 px-4 rounded-2xl bg-latte-700 hover:bg-latte-800 text-white font-semibold text-sm shadow-2xs hover:shadow transition-all flex items-center justify-center gap-2 active:scale-95">
               <span>🛒</span> เพิ่มลงตะกร้า
             </button>
           </div>
@@ -848,7 +839,7 @@
         const btn = document.getElementById(`sweet-btn-${drinkId}-${idx}`);
         if (!btn) return;
         if (opt === label) {
-          btn.className = `sweet-btn-${drinkId} py-1.5 px-2 rounded-lg text-xs font-medium transition-all bg-latte-700 text-white shadow-xs`;
+          btn.className = `sweet-btn-${drinkId} py-1.5 px-2 rounded-lg text-xs font-medium transition-all bg-latte-700 text-white shadow-2xs`;
         } else {
           btn.className = `sweet-btn-${drinkId} py-1.5 px-2 rounded-lg text-xs font-medium transition-all bg-transparent text-latte-700 hover:bg-white/70`;
         }
@@ -862,7 +853,7 @@
       });
       const activeBtn = document.getElementById(`tab-${tab}`);
       if (activeBtn) {
-        activeBtn.className = 'tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-latte-800 shadow-sm';
+        activeBtn.className = 'tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-latte-800 shadow-2xs';
       }
 
       const catsSec = document.getElementById('cats-section');
@@ -890,8 +881,10 @@
       currentModalCat = cat;
       playMeowSound();
 
-      document.getElementById('modal-cat-banner').className = `${cat.bgColor} pt-8 pb-6 px-6 text-center relative`;
-      document.getElementById('modal-cat-avatar').innerHTML = cat.svg;
+      document.getElementById('modal-cat-banner').className = `${cat.bgColor} pt-7 pb-5 px-6 text-center relative`;
+      const avatarImg = document.getElementById('modal-cat-avatar');
+      avatarImg.src = cat.image;
+      avatarImg.alt = cat.name;
       document.getElementById('modal-cat-breed').textContent = cat.breed;
       document.getElementById('modal-cat-name').textContent = cat.name;
       document.getElementById('modal-cat-personality').textContent = cat.personality;
@@ -1156,7 +1149,9 @@
         </div>
       `).join('');
       document.getElementById('receipt-total').textContent = `${totalPrice} ฿`;
-      document.getElementById('receipt-cat-icon').innerHTML = thankCat.svg;
+      const receiptCatImg = document.getElementById('receipt-cat-icon');
+      receiptCatImg.src = thankCat.image;
+      receiptCatImg.alt = thankCat.name;
       document.getElementById('receipt-cat-thanks').textContent = `"${catThanksText}"`;
 
       cart = [];
@@ -1218,12 +1213,12 @@
       const loginForm = document.getElementById('login-form');
 
       if (mode === 'register') {
-        regTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-latte-800 shadow-xs';
+        regTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-latte-800 shadow-2xs';
         loginTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-latte-600';
         regForm.classList.remove('hidden');
         loginForm.classList.add('hidden');
       } else {
-        loginTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-latte-800 shadow-xs';
+        loginTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-latte-800 shadow-2xs';
         regTab.className = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-latte-600';
         loginForm.classList.remove('hidden');
         regForm.classList.add('hidden');
