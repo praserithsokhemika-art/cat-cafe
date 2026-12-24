@@ -101,7 +101,7 @@
         </div>
       </a>
 
-      <!-- แถบสลับโหมด (เน้นเมนูเครื่องดื่มขึ้นก่อน) -->
+      <!-- แถบสลับโหมด -->
       <nav class="flex items-center bg-cream-200 p-1 rounded-2xl border border-cream-300 order-3 lg:order-2 w-full lg:w-auto justify-center">
         <button type="button" onclick="switchTab('all')" id="tab-all" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-latte-800 shadow-2xs">
           ทั้งหมด
@@ -125,8 +125,8 @@
           </button>
         </div>
 
-        <button type="button" onclick="openBackofficeModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-latte-800 border border-amber-300 font-semibold text-xs transition-all flex items-center gap-1">
-          <span>📋</span>
+        <button type="button" onclick="requestBackofficeAccess()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-latte-800 border border-amber-300 font-semibold text-xs transition-all flex items-center gap-1">
+          <span>🔒</span>
           <span>หลังบ้าน</span>
         </button>
 
@@ -144,7 +144,7 @@
     </div>
   </header>
 
-  <!-- ==================== HERO BANNER (เน้นคาเฟ่เครื่องดื่ม) ==================== -->
+  <!-- ==================== HERO BANNER ==================== -->
   <section class="relative overflow-hidden bg-gradient-to-br from-cream-200/90 via-cream-100 to-amber-50/60 border-b border-cream-300/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
       <div class="text-center md:text-left max-w-xl space-y-4">
@@ -190,7 +190,7 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-16">
 
-    <!-- ==================== 2. โซนเมนูเครื่องดื่ม (ขึ้นก่อน) ==================== -->
+    <!-- ==================== 2. โซนเมนูเครื่องดื่ม ==================== -->
     <section id="drinks-section" class="scroll-mt-24 transition-all">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
         <div>
@@ -442,7 +442,6 @@
         </button>
       </div>
 
-      <!-- ฟอร์มลงชื่อเข้าใช้ (ลงทะเบียนใหม่) -->
       <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3 text-sm">
         <div>
           <label class="block text-xs font-semibold text-latte-700 mb-1">ชื่อ</label>
@@ -465,7 +464,6 @@
         </button>
       </form>
 
-      <!-- ฟอร์มเข้าสู่ระบบ (ใช้ได้ทั้งชื่อและอีเมล) -->
       <form id="login-form" onsubmit="handleLogin(event)" class="hidden space-y-3.5 text-sm">
         <div>
           <label class="block text-xs font-semibold text-latte-700 mb-1">ชื่อ หรือ อีเมล</label>
@@ -482,7 +480,32 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 6: ระบบหลังบ้าน (Back Office) ==================== -->
+  <!-- ==================== MODAL 6: เข้าสู่ระบบผู้ดูแลหลังบ้าน ==================== -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-latte-800/60 backdrop-blur-xs">
+    <div class="bg-cream-50 w-full max-w-sm rounded-3xl border-2 border-amber-300 shadow-2xl p-6 space-y-4 animate-pop relative">
+      <button type="button" onclick="closeAdminLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white hover:bg-cream-200 text-latte-700 flex items-center justify-center border border-cream-300">✕</button>
+
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-2xl">
+          🔒
+        </div>
+        <h4 class="text-lg font-bold text-latte-800">เข้าสู่ระบบหลังบ้าน (Admin)</h4>
+        <p class="text-xs text-latte-500">กรุณากรอกรหัสผ่านผู้ดูแลเพื่อดูข้อมูลร้าน</p>
+      </div>
+
+      <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-latte-700 mb-1">รหัสผ่านหลังบ้าน</label>
+          <input type="password" id="admin-password-input" required placeholder="กรอกรหัสผ่านผู้ดูแล" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-latte-800 focus:outline-none focus:border-amber-500">
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm shadow-sm transition-all">
+          ปลดล็อกเข้าหลังบ้าน
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 7: ระบบหลังบ้าน (Back Office) ==================== -->
   <div id="backoffice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-latte-800/60 backdrop-blur-xs">
     <div class="bg-cream-50 w-full max-w-4xl max-h-[90vh] rounded-3xl border-2 border-cream-300 shadow-2xl flex flex-col overflow-hidden animate-pop">
       
@@ -492,6 +515,9 @@
           <h4 class="text-xl font-bold text-latte-800">📋 หลังบ้าน — ออเดอร์เครื่องดื่ม & การจองโต๊ะโซนแมว</h4>
         </div>
         <div class="flex items-center gap-2">
+          <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-semibold transition-all">
+            🔒 ล็อกหลังบ้าน
+          </button>
           <button type="button" onclick="clearBackofficeLogs()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-semibold transition-all">
             ล้างประวัติ
           </button>
@@ -542,6 +568,10 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
+    // เปลี่ยนรหัสผ่านหลังบ้านได้ที่นี่
+    const ADMIN_PASSWORD = 'admin1234';
+    const ADMIN_SESSION_KEY = 'meow_cafe_admin_unlocked_v1';
+
     const catsData = [
       {
         id: 'chathai',
@@ -1307,7 +1337,59 @@
       showToast('ออกจากระบบเรียบร้อยแล้ว');
     }
 
+    // ==================== ระบบตรวจสอบรหัสผ่านหลังบ้าน ====================
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    }
+
+    function requestBackofficeAccess() {
+      playPopSound();
+      if (isAdminUnlocked()) {
+        openBackofficeModal();
+      } else {
+        document.getElementById('admin-password-input').value = '';
+        const modal = document.getElementById('admin-login-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('admin-password-input').value;
+      if (input !== ADMIN_PASSWORD) {
+        showToast('รหัสผ่านหลังบ้านไม่ถูกต้อง กรุณาลองใหม่');
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('admin-password-input').focus();
+        return;
+      }
+
+      playMeowSound();
+      sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      closeAdminLoginModal();
+      openBackofficeModal();
+      showToast('เข้าสู่ระบบหลังบ้านสำเร็จ');
+    }
+
+    function logoutAdmin() {
+      playPopSound();
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      closeBackofficeModal();
+      showToast('ล็อกระบบหลังบ้านเรียบร้อยแล้ว');
+    }
+
     function openBackofficeModal() {
+      if (!isAdminUnlocked()) {
+        requestBackofficeAccess();
+        return;
+      }
       playPopSound();
       renderBackofficeStats();
       switchBackofficeTab(currentBackofficeTab);
